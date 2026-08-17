@@ -20,7 +20,7 @@ export function SystemPerformanceCard({ metrics }: SystemPerformanceCardProps) {
       name: 'Specific yield',
       value: `${metrics.specificYieldKWhPerKWp.toFixed(2)} kWh/kWp`,
       fillPct: Math.min(100, (metrics.specificYieldKWhPerKWp / 6) * 100),
-      color: '#7ee0ff',
+      color: 'var(--accent-2)',
     },
     {
       name: 'System efficiency',

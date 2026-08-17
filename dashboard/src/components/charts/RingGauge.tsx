@@ -30,7 +30,7 @@ export function RingGauge({ value, max, color, label, valueLabel, size = 120 }: 
       >
         <PolarAngleAxis type="number" domain={[0, max]} tick={false} />
         <RadialBar
-          background={{ fill: 'rgba(255,255,255,0.06)' }}
+          background={{ fill: 'var(--track-bg)' }}
           dataKey="value"
           cornerRadius={999}
           fill={color}

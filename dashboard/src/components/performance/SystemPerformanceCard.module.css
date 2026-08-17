@@ -47,7 +47,7 @@
 .track {
   height: 7px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--track-bg);
   overflow: hidden;
 }
 

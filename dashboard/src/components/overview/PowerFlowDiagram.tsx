@@ -34,7 +34,7 @@ export function PowerFlowDiagram({ metrics }: PowerFlowDiagramProps) {
           </div>
           <ArrowIcon />
           <div className={styles.node}>
-            <div className={styles.nodeIcon} style={{ background: 'rgba(255,255,255,0.06)' }}>
+            <div className={styles.nodeIcon} style={{ background: 'var(--track-bg)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth={2}>
                 <rect x={6} y={3} width={12} height={18} rx={2} />
                 <path d="M10 8h4M10 12h4M10 16h2" />
@@ -80,7 +80,7 @@ export function PowerFlowDiagram({ metrics }: PowerFlowDiagramProps) {
 
         <div className={styles.row}>
           <div className={styles.node}>
-            <div className={styles.nodeIcon} style={{ background: metrics.generatorActive ? 'var(--warning-soft)' : 'rgba(255,255,255,0.06)' }}>
+            <div className={styles.nodeIcon} style={{ background: metrics.generatorActive ? 'var(--warning-soft)' : 'var(--track-bg)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke={metrics.generatorActive ? 'var(--warning)' : 'var(--text-muted)'} strokeWidth={2}>
                 <rect x={3} y={6} width={18} height={12} rx={2} />
                 <path d="M7 10v4M11 10l2 4M17 10v4" />
@@ -95,7 +95,7 @@ export function PowerFlowDiagram({ metrics }: PowerFlowDiagramProps) {
           </div>
           <ArrowIcon dim={!metrics.generatorActive} />
           <div className={styles.node}>
-            <div className={styles.nodeIcon} style={{ background: 'rgba(255,255,255,0.06)' }}>
+            <div className={styles.nodeIcon} style={{ background: 'var(--track-bg)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth={2}>
                 <path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6" />
               </svg>

@@ -171,7 +171,7 @@ export function Sidebar({ activeView, onNavigate }: SidebarProps) {
         <div className={styles.cardEyebrow}>Pilot Project</div>
         <div className={styles.project}>
           <div className={styles.projectThumb}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7ee0ff" strokeWidth={2}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth={2}>
               <path d="M3 11 12 4l9 7" />
               <path d="M5 10v10h14V10" />
             </svg>

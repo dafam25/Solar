@@ -28,7 +28,7 @@ export function SystemOverviewPanel({ metrics }: SystemOverviewPanelProps) {
           </div>
           <div className={styles.pin} style={{ left: '35%', top: '50%' }}>
             <div className={styles.pinLabel}>
-              <span className={styles.pinDot} style={{ background: '#7ee0ff' }} />
+              <span className={styles.pinDot} style={{ background: 'var(--accent-2)' }} />
               Inverter
             </div>
             <div className={styles.pinValue}>

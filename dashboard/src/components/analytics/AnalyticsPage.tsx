@@ -43,7 +43,7 @@ export function AnalyticsPage({ data }: AnalyticsPageProps) {
           <AreaTrendChart data={prData} color="var(--good)" seriesLabel="Performance ratio" unit="%" xTickInterval={4} />
         </PanelCard>
         <PanelCard title="System Efficiency" subtitle="Daily average, last 30 days">
-          <AreaTrendChart data={effData} color="#7ee0ff" seriesLabel="System efficiency" unit="%" xTickInterval={4} />
+          <AreaTrendChart data={effData} color="var(--accent-2)" seriesLabel="System efficiency" unit="%" xTickInterval={4} />
         </PanelCard>
       </div>
     </div>

@@ -15,7 +15,7 @@ export function EnergyFlowMix({ metrics }: EnergyFlowMixProps) {
     { label: 'Solar', value: metrics.inverterKW, color: 'var(--accent)' },
     { label: 'Battery', value: batteryShareKW, color: 'var(--good)' },
     { label: 'Generator', value: metrics.generatorKW, color: 'var(--warning)' },
-    { label: 'Grid', value: 0.001, color: 'rgba(255,255,255,0.14)' },
+    { label: 'Grid', value: 0.001, color: 'var(--track-bg)' },
   ];
 
   return (

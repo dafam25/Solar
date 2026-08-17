@@ -25,7 +25,7 @@
 
 .nodeCenter {
   background: linear-gradient(160deg, var(--accent-soft), transparent);
-  border-color: rgba(56, 189, 248, 0.3);
+  border-color: rgba(2, 132, 199, 0.3);
 }
 
 .nodeIcon {

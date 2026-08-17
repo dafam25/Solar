@@ -13,7 +13,7 @@ export function EnergyConsumptionCard({ history }: EnergyConsumptionCardProps) {
 
   return (
     <PanelCard title="Energy Consumption" subtitle="Today, community load per hour" action={<RangeChip label="Today" />}>
-      <AreaTrendChart data={data} color="#7ee0ff" seriesLabel="Community load" unit=" kW" />
+      <AreaTrendChart data={data} color="var(--accent-2)" seriesLabel="Community load" unit=" kW" />
     </PanelCard>
   );
 }

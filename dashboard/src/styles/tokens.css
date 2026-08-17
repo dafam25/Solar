@@ -1,42 +1,45 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Surfaces */
-  --bg: #060b16;
-  --bg-gradient: radial-gradient(120% 140% at 12% -10%, #0b1a30 0%, #060b16 45%, #030609 100%);
-  --panel: #0d1728;
-  --panel-2: #101f34;
-  --panel-hover: #14263d;
-  --border: rgba(148, 180, 214, 0.1);
-  --border-strong: rgba(148, 180, 214, 0.22);
-  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+  --bg: #f3f6fb;
+  --bg-gradient: radial-gradient(120% 140% at 12% -10%, #ffffff 0%, #f3f6fb 45%, #eaf0f8 100%);
+  --panel: #ffffff;
+  --panel-2: #f3f6fb;
+  --panel-hover: #e9eff8;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --shadow: 0 20px 45px -26px rgba(15, 23, 42, 0.16);
 
   /* Text */
-  --text-primary: #eef3f9;
-  --text-secondary: #8ea3bd;
-  --text-muted: #536a86;
+  --text-primary: #101828;
+  --text-secondary: #55647a;
+  --text-muted: #8896aa;
 
   /* Primary accent: blue / cyan (industrial telemetry) */
-  --accent: #38bdf8;
-  --accent-strong: #7ee0ff;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --accent-glow: 0 0 26px rgba(56, 189, 248, 0.22);
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-2: #0891b2;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --accent-glow: 0 0 20px rgba(2, 132, 199, 0.14);
 
   /* Semantic status — kept distinct from the decorative accent */
-  --good: #22c55e;
-  --good-soft: rgba(34, 197, 94, 0.15);
-  --good-glow: 0 0 20px rgba(34, 197, 94, 0.2);
-  --warning: #f5b83d;
-  --warning-soft: rgba(245, 184, 61, 0.15);
-  --critical: #ef4444;
-  --critical-soft: rgba(239, 68, 68, 0.15);
+  --good: #16a34a;
+  --good-soft: rgba(22, 163, 74, 0.1);
+  --good-glow: 0 0 16px rgba(22, 163, 74, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.1);
+  --critical: #dc2626;
+  --critical-soft: rgba(220, 38, 38, 0.1);
 
   /* Secondary series colors for multi-line / multi-segment charts */
-  --series-violet: #a78bfa;
-  --series-pink: #f472b6;
-  --series-amber: #fbbf24;
+  --series-violet: #7c3aed;
+  --series-pink: #db2777;
+  --series-amber: #b45309;
 
-  --grid-line: rgba(148, 180, 214, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.08);
+  /* Neutral low-opacity fill for tracks/chips drawn on top of a panel — dark-tinted so it reads on white */
+  --track-bg: rgba(15, 23, 42, 0.07);
 
   --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;

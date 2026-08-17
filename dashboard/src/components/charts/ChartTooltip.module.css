@@ -1,5 +1,5 @@
 .tooltip {
-  background: #0a1424;
+  background: var(--panel);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 8px 11px;

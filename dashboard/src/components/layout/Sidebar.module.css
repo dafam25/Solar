@@ -1,5 +1,5 @@
 .sidebar {
-  background: linear-gradient(180deg, #0a1424, #060b16 60%);
+  background: linear-gradient(180deg, #ffffff, #f6f9fc 60%);
   border-right: 1px solid var(--border);
   padding: 22px 18px 18px;
   display: flex;
@@ -102,8 +102,8 @@
 .active {
   background: var(--accent-soft);
   color: var(--text-primary);
-  border-color: rgba(56, 189, 248, 0.3);
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.06);
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.06);
 }
 
 .active .icon {
@@ -176,7 +176,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #123152, #0a3a52);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.14), rgba(2, 132, 199, 0.05));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -196,8 +196,8 @@
 
 .healthCard {
   flex: none;
-  background: linear-gradient(160deg, rgba(56, 189, 248, 0.13), rgba(56, 189, 248, 0.03));
-  border-color: rgba(56, 189, 248, 0.22);
+  background: linear-gradient(160deg, rgba(2, 132, 199, 0.1), rgba(2, 132, 199, 0.02));
+  border-color: rgba(2, 132, 199, 0.18);
 }
 
 .healthCard .cardEyebrow {
