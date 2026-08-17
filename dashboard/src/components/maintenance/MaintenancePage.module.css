@@ -1,0 +1,19 @@
+.header {
+  margin-bottom: 18px;
+}
+
+.header h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.header p {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
