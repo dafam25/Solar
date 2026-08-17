@@ -1,11 +1,12 @@
 import type { ReactElement } from 'react';
+import type { ViewName } from '../../types/navigation';
 import styles from './Sidebar.module.css';
 
 interface NavItem {
   label: string;
   hint: string;
   icon: ReactElement;
-  active?: boolean;
+  view?: ViewName;
   badge?: number;
 }
 
@@ -83,9 +84,9 @@ function WrenchIcon() {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Dashboard', hint: 'Overview', icon: <LayoutIcon />, active: true },
-  { label: 'Energy Monitoring', hint: 'Real-time data', icon: <BoltIcon /> },
-  { label: 'Performance Analytics', hint: 'Charts & reports', icon: <ClockIcon /> },
+  { label: 'Dashboard', hint: 'Overview', icon: <LayoutIcon />, view: 'overview' },
+  { label: 'Energy Monitoring', hint: 'Real-time data', icon: <BoltIcon />, view: 'monitoring' },
+  { label: 'Performance Analytics', hint: 'Charts & reports', icon: <ClockIcon />, view: 'analytics' },
   { label: 'Equipment Status', hint: 'Devices & health', icon: <GaugeIcon /> },
 ];
 
@@ -93,24 +94,51 @@ const MANAGE_ITEMS: NavItem[] = [
   { label: 'Alerts & Notifications', hint: 'Active alerts', icon: <BellIcon />, badge: 3 },
   { label: 'Reports & Export', hint: 'Data reports', icon: <ReportIcon /> },
   { label: 'System Settings', hint: 'Configuration', icon: <GearIcon /> },
-  { label: 'Maintenance', hint: 'Schedule & logs', icon: <WrenchIcon /> },
+  { label: 'Maintenance', hint: 'Schedule & logs', icon: <WrenchIcon />, view: 'maintenance' },
 ];
 
-function NavRow({ item }: { item: NavItem }) {
-  const className = item.active ? `${styles.navItem} ${styles.active}` : `${styles.navItem} ${styles.disabled}`;
-  return (
-    <div className={className}>
+interface NavRowProps {
+  item: NavItem;
+  activeView: ViewName;
+  onNavigate: (view: ViewName) => void;
+}
+
+function NavRow({ item, activeView, onNavigate }: NavRowProps) {
+  const isActive = item.view !== undefined && item.view === activeView;
+  const className = isActive
+    ? `${styles.navItem} ${styles.active}`
+    : item.view
+      ? styles.navItem
+      : `${styles.navItem} ${styles.disabled}`;
+
+  const content = (
+    <>
       <span className={styles.icon}>{item.icon}</span>
       <span className={styles.label}>
         {item.label}
         <small>{item.hint}</small>
       </span>
       {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
-    </div>
+    </>
+  );
+
+  if (!item.view) {
+    return <div className={className}>{content}</div>;
+  }
+
+  return (
+    <button type="button" className={className} onClick={() => onNavigate(item.view!)}>
+      {content}
+    </button>
   );
 }
 
-export function Sidebar() {
+interface SidebarProps {
+  activeView: ViewName;
+  onNavigate: (view: ViewName) => void;
+}
+
+export function Sidebar({ activeView, onNavigate }: SidebarProps) {
   return (
     <aside className={styles.sidebar} aria-label="Primary navigation">
       <div className={styles.brand}>
@@ -131,11 +159,11 @@ export function Sidebar() {
       <nav className={styles.menu}>
         <div className={styles.menuLabel}>Monitoring</div>
         {NAV_ITEMS.map((item) => (
-          <NavRow key={item.label} item={item} />
+          <NavRow key={item.label} item={item} activeView={activeView} onNavigate={onNavigate} />
         ))}
         <div className={styles.menuLabel}>Manage</div>
         {MANAGE_ITEMS.map((item) => (
-          <NavRow key={item.label} item={item} />
+          <NavRow key={item.label} item={item} activeView={activeView} onNavigate={onNavigate} />
         ))}
       </nav>
 

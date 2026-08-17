@@ -66,6 +66,10 @@
   color: var(--text-secondary);
   padding: 6px 14px;
   border-radius: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .tabActive {

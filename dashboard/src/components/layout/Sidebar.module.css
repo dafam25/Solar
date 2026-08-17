@@ -70,6 +70,10 @@
   font-size: 13px;
   font-weight: 500;
   border: 1px solid transparent;
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
 }
 
 .icon {
@@ -109,6 +113,7 @@
 
 .disabled {
   opacity: 0.45;
+  cursor: default;
 }
 
 .badge {

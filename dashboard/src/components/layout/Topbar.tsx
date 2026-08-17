@@ -1,12 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { ViewName } from '../../types/navigation';
 import type { EnergyMetrics } from '../../types/energy';
 import styles from './Topbar.module.css';
 
 interface TopbarProps {
   metrics: EnergyMetrics;
+  activeView: ViewName;
+  onNavigate: (view: ViewName) => void;
 }
 
-const TABS = ['Overview', 'Monitoring', 'Analytics', 'Maintenance'];
+const TABS: Array<{ id: ViewName; label: string }> = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'monitoring', label: 'Monitoring' },
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'maintenance', label: 'Maintenance' },
+];
 
 function useFullscreen() {
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -28,7 +36,7 @@ function useFullscreen() {
   return { isFullscreen, toggle };
 }
 
-export function Topbar({ metrics }: TopbarProps) {
+export function Topbar({ metrics, activeView, onNavigate }: TopbarProps) {
   const { isFullscreen, toggle } = useFullscreen();
 
   return (
@@ -43,10 +51,15 @@ export function Topbar({ metrics }: TopbarProps) {
         </div>
         <p className={styles.sub}>Real-time monitoring &amp; intelligent management system</p>
         <nav className={styles.tabs} aria-label="Dashboard sections">
-          {TABS.map((tab, i) => (
-            <span key={tab} className={i === 0 ? `${styles.tab} ${styles.tabActive}` : styles.tab}>
-              {tab}
-            </span>
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={tab.id === activeView ? `${styles.tab} ${styles.tabActive}` : styles.tab}
+              onClick={() => onNavigate(tab.id)}
+            >
+              {tab.label}
+            </button>
           ))}
         </nav>
       </div>
