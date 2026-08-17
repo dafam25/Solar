@@ -88,8 +88,8 @@ function buildEquipment(metrics: EnergyMetrics): EquipmentItem[] {
 function buildTelemetry(metrics: EnergyMetrics): EquipmentTelemetry[] {
   const ambient = metrics.ambientTemperatureC;
   const pvVoltage = 380 + (metrics.solarKW / metrics.totalCapacityKWp) * 40;
-  const inverterVoltage = 228 + Math.random() * 4;
-  const generatorVoltage = metrics.generatorActive ? 230 : 0;
+  const inverterVoltage = 400 + Math.random() * 6; // three-phase line voltage
+  const generatorVoltage = metrics.generatorActive ? 400 : 0;
 
   return [
     {
@@ -102,7 +102,7 @@ function buildTelemetry(metrics: EnergyMetrics): EquipmentTelemetry[] {
     {
       equipmentId: 'inverter',
       voltage: inverterVoltage,
-      current: metrics.inverterKW > 0 ? (metrics.inverterKW * 1000) / inverterVoltage : 0,
+      current: metrics.inverterKW > 0 ? (metrics.inverterKW * 1000) / (inverterVoltage * Math.sqrt(3)) : 0,
       temperatureC: ambient + 8,
       uptimeDays: 62,
     },
@@ -130,7 +130,7 @@ function buildTelemetry(metrics: EnergyMetrics): EquipmentTelemetry[] {
     {
       equipmentId: 'generator',
       voltage: generatorVoltage,
-      current: metrics.generatorActive ? (metrics.generatorKW * 1000) / generatorVoltage : 0,
+      current: metrics.generatorActive ? (metrics.generatorKW * 1000) / (generatorVoltage * Math.sqrt(3)) : 0,
       temperatureC: metrics.generatorActive ? ambient + 25 : ambient,
       uptimeDays: 4,
     },
