@@ -140,10 +140,26 @@
   gap: 7px;
 }
 
+.selector {
+  cursor: default;
+}
+
 .project {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.projectText {
+  min-width: 0;
+  flex: 1;
+}
+
+.chevron {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--text-muted);
 }
 
 .projectThumb {

@@ -13,41 +13,41 @@ export function KpiStrip({ metrics }: KpiStripProps) {
         label="Total Capacity"
         value={metrics.totalCapacityKWp.toFixed(0)}
         unit="kWp"
-        caption="DC installed"
+        caption="DC Capacity"
         tone="accent"
       />
       <KpiCard
         label="Current Power"
         value={metrics.inverterKW.toFixed(0)}
         unit="kW"
-        caption="AC output · live"
+        caption="AC Power Output"
         tone="accent"
       />
       <KpiCard
-        label="Energy Today"
+        label="Today's Energy"
         value={Math.round(metrics.todayEnergyKWh).toLocaleString('en-US')}
         unit="kWh"
-        caption="Since midnight"
+        caption="Energy Generated"
         tone="good"
       />
       <KpiCard
-        label="Battery SoC"
-        value={metrics.batterySoC.toFixed(0)}
-        unit="%"
-        caption={metrics.generatorActive ? 'Generator active' : `${metrics.batteryKWh.toFixed(0)} kWh stored`}
-        tone={metrics.batterySoC <= 25 ? 'critical' : metrics.batterySoC <= 45 ? 'warning' : 'good'}
+        label="This Month"
+        value={metrics.monthEnergyKWh.toLocaleString('en-US')}
+        unit="kWh"
+        caption="Total Generated"
+        tone="good"
       />
       <KpiCard
-        label="Ambient Temp"
-        value={metrics.ambientTemperatureC.toFixed(1)}
-        unit="°C"
-        caption="Site sensor"
-        tone="neutral"
+        label="CO₂ Saved"
+        value={metrics.co2SavedTon.toFixed(1)}
+        unit="Ton"
+        caption="CO₂ Emission Saved"
+        tone="good"
       />
       <KpiCard
         label="System Status"
         value={metrics.generatorActive ? 'Backup' : 'Operational'}
-        caption={`${metrics.downtime.toFixed(1)}% downtime MTD`}
+        caption={metrics.generatorActive ? 'Running on generator' : 'All Systems Normal'}
         tone={metrics.generatorActive ? 'warning' : 'good'}
       />
     </section>

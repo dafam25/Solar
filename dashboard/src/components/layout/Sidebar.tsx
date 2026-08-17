@@ -64,16 +64,36 @@ function GearIcon() {
   );
 }
 
+function GaugeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 13 15.5 9.5M9 13a3 3 0 0 1 3-3" />
+      <path d="M5 4.5 6.5 6M19 4.5 17.5 6" />
+    </svg>
+  );
+}
+
+function WrenchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7Z" />
+    </svg>
+  );
+}
+
 const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', hint: 'Overview', icon: <LayoutIcon />, active: true },
   { label: 'Energy Monitoring', hint: 'Real-time data', icon: <BoltIcon /> },
-  { label: 'Performance', hint: 'Analytics & reports', icon: <ClockIcon /> },
+  { label: 'Performance Analytics', hint: 'Charts & reports', icon: <ClockIcon /> },
+  { label: 'Equipment Status', hint: 'Devices & health', icon: <GaugeIcon /> },
 ];
 
 const MANAGE_ITEMS: NavItem[] = [
-  { label: 'Alerts', hint: 'Active notifications', icon: <BellIcon />, badge: 3 },
-  { label: 'Reports', hint: 'Export data', icon: <ReportIcon /> },
+  { label: 'Alerts & Notifications', hint: 'Active alerts', icon: <BellIcon />, badge: 3 },
+  { label: 'Reports & Export', hint: 'Data reports', icon: <ReportIcon /> },
   { label: 'System Settings', hint: 'Configuration', icon: <GearIcon /> },
+  { label: 'Maintenance', hint: 'Schedule & logs', icon: <WrenchIcon /> },
 ];
 
 function NavRow({ item }: { item: NavItem }) {
@@ -119,7 +139,7 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className={styles.card}>
+      <div className={`${styles.card} ${styles.selector}`}>
         <div className={styles.cardEyebrow}>Pilot Project</div>
         <div className={styles.project}>
           <div className={styles.projectThumb}>
@@ -128,10 +148,13 @@ export function Sidebar() {
               <path d="M5 10v10h14V10" />
             </svg>
           </div>
-          <div>
+          <div className={styles.projectText}>
             <div className={styles.projectName}>Maluku Solar Village</div>
             <div className={styles.projectLoc}>Ambon, Maluku</div>
           </div>
+          <svg className={styles.chevron} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
+            <path d="m6 9 6 6 6-6" />
+          </svg>
         </div>
       </div>
 

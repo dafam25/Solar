@@ -4,7 +4,7 @@ import { EnergyConsumptionCard } from './charts/EnergyConsumptionCard';
 import { EnergyGenerationCard } from './charts/EnergyGenerationCard';
 import { EquipmentStatusTable } from './equipment/EquipmentStatusTable';
 import { KpiStrip } from './kpi/KpiStrip';
-import { DashboardGrid, GridItem } from './layout/DashboardGrid';
+import { DashboardGrid, GridItem, GridStack } from './layout/DashboardGrid';
 import { EnergyFlowMix } from './overview/EnergyFlowMix';
 import { PowerFlowDiagram } from './overview/PowerFlowDiagram';
 import { SystemOverviewPanel } from './overview/SystemOverviewPanel';
@@ -25,45 +25,41 @@ export function Dashboard({ data }: DashboardProps) {
     <>
       <KpiStrip metrics={metrics} />
       <DashboardGrid>
+        {/* Focal point: main visualization + live flow panels */}
         <GridItem span={8}>
           <SystemOverviewPanel metrics={metrics} />
         </GridItem>
-        <GridItem span={4}>
+        <GridStack span={4}>
+          <EnergyFlowMix metrics={metrics} />
+          <PowerFlowDiagram metrics={metrics} />
+        </GridStack>
+
+        {/* Generation / consumption / battery / performance strip */}
+        <GridItem span={3}>
+          <EnergyGenerationCard history={generationHistory} />
+        </GridItem>
+        <GridItem span={3}>
+          <EnergyConsumptionCard history={generationHistory} />
+        </GridItem>
+        <GridItem span={3}>
+          <BatteryStatusCard metrics={metrics} />
+        </GridItem>
+        <GridItem span={3}>
           <SystemPerformanceCard metrics={metrics} />
         </GridItem>
 
+        {/* Equipment / summary / alerts / weather */}
         <GridItem span={4}>
-          <EnergyGenerationCard history={generationHistory} />
-        </GridItem>
-        <GridItem span={4}>
-          <EnergyConsumptionCard history={generationHistory} />
-        </GridItem>
-        <GridItem span={4}>
-          <BatteryStatusCard metrics={metrics} />
-        </GridItem>
-
-        <GridItem span={5}>
-          <EnergyFlowMix metrics={metrics} />
-        </GridItem>
-        <GridItem span={7}>
-          <PowerFlowDiagram metrics={metrics} />
-        </GridItem>
-
-        <GridItem span={12}>
           <EquipmentStatusTable equipment={equipment} />
         </GridItem>
-
-        <GridItem span={6}>
+        <GridStack span={3}>
           <EnergySummaryCard metrics={metrics} />
-        </GridItem>
-        <GridItem span={6}>
           <EnvironmentalImpactCard metrics={metrics} />
-        </GridItem>
-
-        <GridItem span={7}>
+        </GridStack>
+        <GridItem span={3}>
           <RecentAlertsCard alerts={alerts} />
         </GridItem>
-        <GridItem span={5}>
+        <GridItem span={2}>
           <WeatherForecastCard weather={weather} />
         </GridItem>
       </DashboardGrid>

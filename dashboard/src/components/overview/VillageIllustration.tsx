@@ -1,3 +1,5 @@
+import styles from './VillageIllustration.module.css';
+
 /** Static decorative backdrop for the system-overview hero — no props, so it never re-renders once mounted. */
 export function VillageIllustration() {
   return (
@@ -114,8 +116,9 @@ export function VillageIllustration() {
           </g>
         ))}
       </g>
-      <path d="M150 250 Q 260 270 340 254" fill="none" stroke="#38bdf8" strokeWidth={1.6} opacity={0.55} strokeDasharray="3 4" />
-      <path d="M460 254 Q 560 270 610 250" fill="none" stroke="#22c55e" strokeWidth={1.6} opacity={0.55} strokeDasharray="3 4" />
+      <path className={styles.flowLine} d="M150 250 Q 260 270 340 254" fill="none" stroke="#38bdf8" strokeWidth={1.8} opacity={0.7} strokeDasharray="3 5" strokeLinecap="round" />
+      <path className={styles.flowLine} d="M460 254 Q 560 270 610 250" fill="none" stroke="#22c55e" strokeWidth={1.8} opacity={0.7} strokeDasharray="3 5" strokeLinecap="round" />
+      <path className={styles.flowLine} d="M610 250 Q 700 240 760 210" fill="none" stroke="#f5b83d" strokeWidth={1.6} opacity={0.5} strokeDasharray="3 5" strokeLinecap="round" />
     </svg>
   );
 }

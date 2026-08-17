@@ -1,9 +1,17 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.span2 { grid-column: span 2; }
 .span3 { grid-column: span 3; }
 .span4 { grid-column: span 4; }
 .span5 { grid-column: span 5; }
@@ -13,6 +21,7 @@
 .span12 { grid-column: span 12; }
 
 @media (max-width: 1180px) {
+  .span2,
   .span3,
   .span4,
   .span5,
@@ -24,6 +33,7 @@
 }
 
 @media (max-width: 900px) {
+  .span2,
   .span3,
   .span4,
   .span5,

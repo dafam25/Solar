@@ -113,6 +113,12 @@
   font-size: 11px;
 }
 
+.iconGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .iconBtn {
   width: 36px;
   height: 36px;
@@ -124,6 +130,32 @@
   justify-content: center;
   color: var(--text-secondary);
   position: relative;
+}
+
+.iconBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 4px;
+}
+
+.profileText {
+  text-align: right;
+}
+
+.profileName {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.profileRole {
+  font-size: 10.5px;
+  color: var(--text-muted);
 }
 
 .ping {
@@ -162,6 +194,10 @@
   }
 
   .clock {
+    display: none;
+  }
+
+  .profileText {
     display: none;
   }
 }
