@@ -62,10 +62,41 @@ export interface EnergyHistoryPoint {
   loadKW: number;
 }
 
+export interface EquipmentTelemetry {
+  equipmentId: string;
+  voltage: number;
+  current: number;
+  temperatureC: number;
+  uptimeDays: number;
+}
+
+export interface TrendPoint {
+  label: string;
+  generationKWh: number;
+  performanceRatio: number;
+  systemEfficiency: number;
+}
+
+export type MaintenancePriority = 'low' | 'medium' | 'high';
+
+export type MaintenanceStatus = 'scheduled' | 'overdue' | 'in-progress';
+
+export interface MaintenanceTask {
+  id: string;
+  equipmentName: string;
+  taskType: string;
+  dueInDays: number;
+  priority: MaintenancePriority;
+  status: MaintenanceStatus;
+}
+
 export interface DashboardData {
   metrics: EnergyMetrics;
   equipment: EquipmentItem[];
   alerts: AlertItem[];
   weather: WeatherDay[];
   generationHistory: EnergyHistoryPoint[];
+  telemetry: EquipmentTelemetry[];
+  trend: TrendPoint[];
+  maintenanceTasks: MaintenanceTask[];
 }

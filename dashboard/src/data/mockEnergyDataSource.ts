@@ -4,6 +4,9 @@ import type {
   EnergyHistoryPoint,
   EnergyMetrics,
   EquipmentItem,
+  EquipmentTelemetry,
+  MaintenanceTask,
+  TrendPoint,
   WeatherDay,
 } from '../types/energy';
 import type { DashboardListener, EnergyDataSource } from './EnergyDataSource';
@@ -82,6 +85,81 @@ function buildEquipment(metrics: EnergyMetrics): EquipmentItem[] {
   ];
 }
 
+function buildTelemetry(metrics: EnergyMetrics): EquipmentTelemetry[] {
+  const ambient = metrics.ambientTemperatureC;
+  const pvVoltage = 380 + (metrics.solarKW / metrics.totalCapacityKWp) * 40;
+  const inverterVoltage = 228 + Math.random() * 4;
+  const generatorVoltage = metrics.generatorActive ? 230 : 0;
+
+  return [
+    {
+      equipmentId: 'pv',
+      voltage: pvVoltage,
+      current: metrics.solarKW > 0 ? (metrics.solarKW * 1000) / pvVoltage : 0,
+      temperatureC: ambient + (metrics.solarKW / metrics.totalCapacityKWp) * 15,
+      uptimeDays: 62,
+    },
+    {
+      equipmentId: 'inverter',
+      voltage: inverterVoltage,
+      current: metrics.inverterKW > 0 ? (metrics.inverterKW * 1000) / inverterVoltage : 0,
+      temperatureC: ambient + 8,
+      uptimeDays: 62,
+    },
+    {
+      equipmentId: 'battery',
+      voltage: metrics.batteryVoltage,
+      current: metrics.batteryCurrent,
+      temperatureC: metrics.batteryTemperatureC,
+      uptimeDays: 62,
+    },
+    {
+      equipmentId: 'charge-controller',
+      voltage: metrics.batteryVoltage,
+      current: Math.abs(metrics.batteryCurrent) * 0.4,
+      temperatureC: ambient + 5,
+      uptimeDays: 62,
+    },
+    {
+      equipmentId: 'monitoring',
+      voltage: 12,
+      current: 0.8,
+      temperatureC: ambient + 3,
+      uptimeDays: 128,
+    },
+    {
+      equipmentId: 'generator',
+      voltage: generatorVoltage,
+      current: metrics.generatorActive ? (metrics.generatorKW * 1000) / generatorVoltage : 0,
+      temperatureC: metrics.generatorActive ? ambient + 25 : ambient,
+      uptimeDays: 4,
+    },
+  ];
+}
+
+function buildTrend(): TrendPoint[] {
+  const points: TrendPoint[] = [];
+  let pr = 90;
+  let eff = 96;
+  let gen = 1250;
+  for (let day = 1; day <= 30; day++) {
+    pr = clamp(pr + (Math.random() * 6 - 3), 78, 97);
+    eff = clamp(eff + (Math.random() * 2 - 1), 92, 98);
+    gen = clamp(gen + (Math.random() * 160 - 80), 900, 1500);
+    points.push({ label: `Day ${day}`, generationKWh: gen, performanceRatio: pr, systemEfficiency: eff });
+  }
+  return points;
+}
+
+const MAINTENANCE_TASKS: MaintenanceTask[] = [
+  { id: 'm1', equipmentName: 'Solar Panels (PV)', taskType: 'Panel Cleaning', dueInDays: 3, priority: 'medium', status: 'scheduled' },
+  { id: 'm2', equipmentName: 'Inverter', taskType: 'Firmware Update', dueInDays: 7, priority: 'low', status: 'scheduled' },
+  { id: 'm3', equipmentName: 'Battery Storage', taskType: 'Cell Inspection', dueInDays: -2, priority: 'high', status: 'overdue' },
+  { id: 'm4', equipmentName: 'Charge Controller', taskType: 'Calibration', dueInDays: 14, priority: 'low', status: 'scheduled' },
+  { id: 'm5', equipmentName: 'Backup Generator', taskType: 'Filter Replacement', dueInDays: 1, priority: 'high', status: 'in-progress' },
+  { id: 'm6', equipmentName: 'Monitoring System', taskType: 'System Inspection', dueInDays: 21, priority: 'low', status: 'scheduled' },
+];
+
 const STATIC_WEATHER: WeatherDay[] = [
   { day: 'SUN', tempC: 30, condition: 'sunny', label: 'Sunny' },
   { day: 'MON', tempC: 29, condition: 'partly-cloudy', label: 'Partly cloudy' },
@@ -109,6 +187,7 @@ export class MockEnergyDataSource implements EnergyDataSource {
   private generatorActive = false;
   private generatorAlertFired = false;
   private alerts: AlertItem[] = INITIAL_ALERTS;
+  private trend: TrendPoint[] = buildTrend();
   private latestSolarKW = 0;
   private latestInverterKW = 0;
   private latestLoadKW = 0;
@@ -240,6 +319,9 @@ export class MockEnergyDataSource implements EnergyDataSource {
       alerts: this.alerts,
       weather: STATIC_WEATHER,
       generationHistory: buildGenerationHistory(this.virtualMinutes),
+      telemetry: buildTelemetry(metrics),
+      trend: this.trend,
+      maintenanceTasks: MAINTENANCE_TASKS,
     };
   }
 }
