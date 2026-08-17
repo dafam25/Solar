@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maluku Solar Village — Solar Energy Pilot Project</title>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#060f1d; --bg-2:#081a2e; --panel:#0e2338; --panel-2:#112944; --panel-hover:#133153;
+    --border:rgba(255,255,255,0.08); --border-strong:rgba(255,255,255,0.16);
+    --text-primary:#f2f6fa; --text-secondary:#93a9c4; --text-muted:#5d7290;
+    --accent:#22d3a5; --accent-soft:rgba(34,211,165,0.14);
+    --accent-2:#38bdf8; --accent-2-soft:rgba(56,189,248,0.14);
+    --good:#2ecc71; --good-soft:rgba(46,204,113,0.15);
+    --warning:#f5b83d; --warning-soft:rgba(245,184,61,0.15);
+    --critical:#ef5252; --critical-soft:rgba(239,82,82,0.15);
+    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500; --series-5:#d55181;
+    --grid-line:rgba(255,255,255,0.07);
+    --shadow:0 24px 60px -28px rgba(0,0,0,0.65);
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: radial-gradient(120% 140% at 14% -10%, #0c2340 0%, var(--bg) 46%, #04090f 100%);
+    color: var(--text-primary); font-family: var(--font-ui); font-size:14px; line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{ margin:0; }
+  a{ color:inherit; }
+  button{ font-family:inherit; background:none; border:none; color:inherit; cursor:pointer; }
+  :focus-visible{ outline:2px solid var(--accent-2); outline-offset:2px; border-radius:4px; }
+  .skip-link{ position:absolute; left:-999px; top:0; }
+  .skip-link:focus{ left:12px; top:12px; z-index:999; background:var(--panel); padding:8px 12px; border-radius:8px; }
+
+  .app{ display:grid; grid-template-columns:264px 1fr; min-height:100vh; }
+
+  /* Sidebar */
+  .sidebar{ background:linear-gradient(180deg,#081627,#060f1d 60%); border-right:1px solid var(--border);
+    padding:22px 18px 18px; display:flex; flex-direction:column; gap:22px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .brand{ display:flex; align-items:center; gap:11px; padding:2px 4px 6px; }
+  .brand .mark{ width:38px; height:38px; flex:none; }
+  .brand .word{ font-weight:700; font-size:13.5px; letter-spacing:.05em; line-height:1.25; }
+  .brand .word span{ display:block; color:var(--text-secondary); font-weight:500; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; margin-top:2px; }
+  nav.menu{ display:flex; flex-direction:column; gap:3px; }
+  .menu-label{ font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--text-muted); padding:6px 10px 4px; }
+  .menu-item{ display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:9px; color:var(--text-secondary);
+    font-size:13px; font-weight:500; border:1px solid transparent; }
+  .menu-item .ic{ width:18px; height:18px; flex:none; opacity:.9; }
+  .menu-item .lbl{ display:flex; flex-direction:column; }
+  .menu-item .lbl small{ color:var(--text-muted); font-weight:400; font-size:10.5px; }
+  .menu-item[data-view]{ cursor:pointer; }
+  .menu-item[data-view]:hover:not(.active){ background:rgba(255,255,255,0.04); color:var(--text-primary); }
+  .menu-item.active{ background:var(--accent-soft); color:var(--text-primary); border-color:rgba(34,211,165,0.28); }
+  .menu-item.active .ic{ color:var(--accent); opacity:1; }
+  .menu-item.disabled{ opacity:.45; cursor:default; }
+  .menu-item .badge{ margin-left:auto; background:var(--critical); color:#fff; font-size:10.5px; font-weight:700; min-width:18px; height:18px; border-radius:9px; display:flex; align-items:center; justify-content:center; padding:0 5px; }
+  .sidebar-card{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; }
+  .project-card .eyebrow{ font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+  .project-card .proj{ display:flex; align-items:center; gap:10px; }
+  .project-card .proj-thumb{ width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,#123152,#0a4738); display:flex; align-items:center; justify-content:center; flex:none; }
+  .project-card .proj-name{ font-weight:600; font-size:13px; }
+  .project-card .proj-loc{ color:var(--text-secondary); font-size:11.5px; margin-top:1px; }
+  .health-card{ margin-top:auto; background:linear-gradient(160deg, rgba(34,211,165,0.13), rgba(34,211,165,0.03)); border:1px solid rgba(34,211,165,0.22); }
+  .health-card .eyebrow{ display:flex; align-items:center; gap:7px; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--good); font-weight:700; }
+  .health-card .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--good); box-shadow:0 0 0 3px var(--good-soft); }
+  .health-card .value{ font-family:var(--font-mono); font-size:28px; font-weight:600; margin:8px 0 2px; }
+  .health-card p{ color:var(--text-secondary); font-size:12px; }
+
+  /* Main */
+  .main{ padding:20px 26px 40px; min-width:0; }
+  .view{ display:none; }
+  .view.active{ display:block; }
+  .topbar{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+  .topbar h1{ font-size:21px; font-weight:700; letter-spacing:-.01em; }
+  .topbar .sub{ color:var(--text-secondary); font-size:12.5px; margin-top:4px; }
+  .topbar-right{ display:flex; align-items:center; gap:14px; }
+  .weather-chip{ display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:8px 14px; }
+  .weather-chip .ic{ width:26px; height:26px; }
+  .weather-chip .temp{ font-family:var(--font-mono); font-weight:600; font-size:16px; }
+  .weather-chip .cond{ color:var(--text-secondary); font-size:11px; }
+  .clock-chip{ text-align:right; }
+  .clock-chip .time{ font-family:var(--font-mono); font-weight:600; font-size:16px; }
+  .clock-chip .date{ color:var(--text-secondary); font-size:11px; }
+  .icon-btn{ width:36px; height:36px; border-radius:10px; background:var(--panel); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-secondary); position:relative; }
+  .icon-btn .ping{ position:absolute; top:-3px; right:-3px; background:var(--critical); color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--bg); }
+  .avatar{ width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--accent-2),var(--accent)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:#052018; }
+
+  .kpi-strip{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:20px; }
+  .kpi{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px 16px; min-width:0; }
+  .kpi .lbl{ font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); display:flex; align-items:center; gap:6px; }
+  .kpi .lbl .ic{ width:13px; height:13px; color:var(--text-secondary); }
+  .kpi .val{ font-family:var(--font-mono); font-size:22px; font-weight:600; margin-top:8px; letter-spacing:-.01em; }
+  .kpi .val small{ font-family:var(--font-ui); font-size:12px; color:var(--text-secondary); font-weight:500; margin-left:3px; }
+  .kpi .delta{ font-size:11px; margin-top:5px; font-weight:600; }
+  .kpi .delta.up{ color:var(--good); }
+  .kpi.status .val{ display:flex; align-items:center; gap:8px; font-size:16px; }
+  .kpi.status .dot{ width:9px; height:9px; border-radius:50%; background:var(--good); box-shadow:0 0 0 4px var(--good-soft); }
+
+  .content-grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:18px; }
+  .span-3{ grid-column:span 3; } .span-4{ grid-column:span 4; } .span-5{ grid-column:span 5; }
+  .span-6{ grid-column:span 6; } .span-7{ grid-column:span 7; } .span-8{ grid-column:span 8; } .span-12{ grid-column:span 12; }
+  .panel{ background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 18px 16px; box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column; margin-bottom:18px; }
+  .panel-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .panel-head h2{ font-size:14px; font-weight:700; letter-spacing:.01em; }
+  .panel-head .hint{ font-weight:500; color:var(--text-muted); font-size:11px; margin-top:2px; }
+  .panel-head .range{ font-size:11px; color:var(--text-secondary); background:var(--panel-2); border:1px solid var(--border); border-radius:7px; padding:5px 9px; white-space:nowrap; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:12px; font-size:11.5px; color:var(--text-secondary); margin-top:10px; }
+  .legend .item{ display:flex; align-items:center; gap:6px; }
+  .legend .sw{ width:9px; height:9px; border-radius:2.5px; flex:none; }
+  .legend .sw.line{ width:12px; height:2px; border-radius:2px; }
+  .legend .sw.dash{ width:12px; height:0; border-top:2px dashed var(--text-muted); }
+  .chart-wrap{ position:relative; }
+  .chart-wrap svg{ width:100%; height:auto; display:block; overflow:visible; }
+  .tooltip{ position:absolute; pointer-events:none; background:#0a1c30; border:1px solid var(--border-strong);
+    border-radius:9px; padding:7px 10px; font-size:11.5px; box-shadow:var(--shadow); opacity:0; transform:translate(-50%,-115%);
+    transition:opacity .1s ease; white-space:nowrap; z-index:5; }
+  .tooltip .t-label{ color:var(--text-muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+  .tooltip .t-val{ font-family:var(--font-mono); font-weight:600; margin-top:2px; }
+  .tooltip.show{ opacity:1; }
+
+  .hero{ position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--border); min-height:280px; }
+  .hero svg{ width:100%; height:100%; display:block; position:absolute; inset:0; }
+  .hero-pins{ position:absolute; inset:0; }
+  .pin{ position:absolute; background:rgba(6,15,29,0.72); backdrop-filter:blur(6px); border:1px solid var(--border-strong); border-radius:10px; padding:8px 11px; }
+  .pin .p-lbl{ font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-secondary); display:flex; align-items:center; gap:5px; }
+  .pin .p-lbl .dot{ width:6px; height:6px; border-radius:50%; }
+  .pin .p-val{ font-family:var(--font-mono); font-weight:700; font-size:15px; margin-top:2px; }
+  .pin .p-val small{ font-family:var(--font-ui); font-size:10px; color:var(--text-muted); font-weight:500; }
+  .hero-badge{ position:absolute; right:14px; top:14px; background:rgba(6,15,29,0.72); backdrop-filter:blur(6px); border:1px solid var(--border-strong); border-radius:10px; padding:7px 12px; font-size:11.5px; display:flex; align-items:center; gap:8px; }
+  .hero-badge .dot{ width:8px;height:8px;border-radius:50%; background:var(--good); box-shadow:0 0 0 3px var(--good-soft); }
+
+  .ring-row{ display:flex; align-items:center; gap:18px; margin-bottom:16px; }
+  .ring-wrap{ position:relative; width:118px; height:118px; flex:none; }
+  .ring-wrap svg{ width:100%; height:100%; }
+  .ring-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring-center .n{ font-family:var(--font-mono); font-size:22px; font-weight:700; }
+  .ring-center .l{ font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; margin-top:1px; text-align:center; padding:0 8px; }
+  .ring-side{ display:flex; flex-direction:column; gap:6px; }
+  .ring-side .r-item{ font-size:11.5px; color:var(--text-secondary); }
+  .ring-side .r-item b{ color:var(--text-primary); font-family:var(--font-mono); }
+
+  .meter-list{ display:flex; flex-direction:column; gap:13px; }
+  .meter .m-top{ display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px; }
+  .meter .m-top .m-name{ color:var(--text-secondary); }
+  .meter .m-top .m-val{ font-family:var(--font-mono); font-weight:600; }
+  .meter .m-track{ height:7px; border-radius:5px; background:rgba(255,255,255,0.06); overflow:hidden; }
+  .meter .m-fill{ height:100%; border-radius:5px; }
+
+  .batt-grid{ display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:center; }
+  .batt-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+  .batt-stat .s-lbl{ font-size:10.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; }
+  .batt-stat .s-val{ font-family:var(--font-mono); font-weight:600; font-size:14px; margin-top:2px; }
+
+  .table-scroll{ overflow-x:auto; }
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; min-width:420px; }
+  thead th{ text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); font-weight:600; padding:0 10px 9px; border-bottom:1px solid var(--border); }
+  tbody td{ padding:11px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  tbody tr:last-child td{ border-bottom:none; }
+  .eq-name{ font-weight:600; }
+  .pill{ display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:4px 9px; border-radius:99px; }
+  .pill .dot{ width:6px; height:6px; border-radius:50%; }
+  .pill.good{ background:var(--good-soft); color:var(--good); }
+  .health-mini{ display:flex; align-items:center; gap:8px; }
+  .health-mini .m-track{ width:64px; height:5px; border-radius:4px; background:rgba(255,255,255,.06); overflow:hidden; }
+  .health-mini .m-fill{ height:100%; border-radius:4px; background:var(--accent); }
+  .health-mini span{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-secondary); }
+  td.num, th.num{ text-align:right; font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+
+  .tile-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .tile{ background:var(--panel-2); border:1px solid var(--border); border-radius:12px; padding:12px 13px; }
+  .tile .t-lbl{ font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
+  .tile .t-val{ font-family:var(--font-mono); font-size:18px; font-weight:700; margin-top:7px; }
+  .tile .t-val small{ font-family:var(--font-ui); font-size:11px; color:var(--text-secondary); font-weight:500; }
+  .tile .t-delta{ font-size:10.5px; margin-top:4px; color:var(--good); font-weight:600; }
+
+  .zone-list{ display:flex; flex-direction:column; gap:11px; }
+  .zone{ display:grid; grid-template-columns:20px 1fr 44px; gap:10px; align-items:center; }
+  .zone .z-rank{ font-family:var(--font-mono); font-size:11px; color:var(--text-muted); }
+  .zone .z-name{ font-size:12px; color:var(--text-secondary); margin-bottom:5px; }
+  .zone .z-track{ height:6px; border-radius:4px; background:rgba(255,255,255,.06); overflow:hidden; }
+  .zone .z-fill{ height:100%; border-radius:4px; background:linear-gradient(90deg, var(--accent-2), var(--accent)); }
+  .zone .z-val{ font-family:var(--font-mono); font-size:12px; text-align:right; }
+
+  .alert-list{ display:flex; flex-direction:column; }
+  .alert{ display:flex; gap:11px; padding:11px 0; border-bottom:1px solid var(--border); }
+  .alert:last-child{ border-bottom:none; padding-bottom:2px; }
+  .alert .a-ic{ width:30px; height:30px; border-radius:9px; flex:none; display:flex; align-items:center; justify-content:center; }
+  .alert .a-ic svg{ width:15px; height:15px; }
+  .alert.good .a-ic{ background:var(--good-soft); color:var(--good); }
+  .alert.warning .a-ic{ background:var(--warning-soft); color:var(--warning); }
+  .alert.critical .a-ic{ background:var(--critical-soft); color:var(--critical); }
+  .alert.info .a-ic{ background:var(--accent-2-soft); color:var(--accent-2); }
+  .alert .a-title{ font-size:12.5px; font-weight:600; }
+  .alert .a-sub{ font-size:11.5px; color:var(--text-secondary); margin-top:2px; }
+  .alert .a-time{ margin-left:auto; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); white-space:nowrap; padding-left:8px; }
+
+  .weather-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .wday{ background:var(--panel-2); border:1px solid var(--border); border-radius:12px; padding:12px 8px; text-align:center; }
+  .wday .w-name{ font-size:11px; color:var(--text-secondary); font-weight:600; }
+  .wday svg{ width:28px; height:28px; margin:8px 0 6px; }
+  .wday .w-temp{ font-family:var(--font-mono); font-weight:700; font-size:14px; }
+  .wday .w-cond{ font-size:10px; color:var(--text-muted); margin-top:2px; }
+
+  .donut-row{ display:flex; align-items:center; gap:20px; }
+  .donut-legend{ display:flex; flex-direction:column; gap:9px; flex:1; min-width:0; }
+  .donut-legend .dl-item{ display:flex; align-items:center; gap:8px; font-size:12px; }
+  .donut-legend .sw{ width:9px; height:9px; border-radius:2.5px; flex:none; }
+  .donut-legend .dl-name{ color:var(--text-secondary); flex:1; }
+  .donut-legend .dl-val{ font-family:var(--font-mono); font-weight:600; }
+
+  .system-health{ text-align:left; }
+
+  @media (max-width: 1180px){
+    .kpi-strip{ grid-template-columns:repeat(3,1fr); }
+    .span-3,.span-4,.span-5,.span-6,.span-7,.span-8{ grid-column:span 6; }
+  }
+  @media (max-width: 1100px){
+    .span-3,.span-4,.span-5,.span-6,.span-7,.span-8,.span-12{ grid-column:span 12; }
+  }
+  @media (max-width: 980px){
+    .app{ grid-template-columns:1fr; }
+    .sidebar{ position:static; height:auto; flex-direction:row; align-items:center; overflow-x:auto; padding:14px 16px; }
+    .sidebar nav.menu{ flex-direction:row; }
+    .menu-item .lbl small{ display:none; }
+    .sidebar-card, .health-card{ display:none; }
+    .brand .word span{ display:none; }
+  }
+  @media (max-width: 720px){
+    .kpi-strip{ grid-template-columns:repeat(2,1fr); }
+    .batt-grid{ grid-template-columns:1fr; justify-items:center; text-align:center; }
+    .weather-row{ grid-template-columns:repeat(2,1fr); }
+    .topbar-right{ gap:8px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="app">
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="8" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="2" stroke-linecap="round"><path d="M20 2v3M20 27v3M6 16h3M31 16h3M9.5 5.5l2 2M28.5 5.5l-2 2"/></g><rect x="4" y="26" width="14" height="9" rx="1.5" fill="#22d3a5"/><rect x="20" y="26" width="14" height="9" rx="1.5" fill="#199e70"/></svg>
+      <div class="word">SOLAR ENERGY<span>Pilot Project</span></div>
+    </div>
+    <nav class="menu">
+      <div class="menu-label">Monitoring</div>
+      <div class="menu-item active" data-view="overview" role="button" tabindex="0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="lbl">Dashboard<small>Overview</small></span></div>
+      <div class="menu-item" data-view="energy" role="button" tabindex="0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg><span class="lbl">Energy Monitoring<small>Real-time data</small></span></div>
+      <div class="menu-item" data-view="performance" role="button" tabindex="0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V10M10 20V4M17 20v-7"/></svg><span class="lbl">Performance<small>Analytics &amp; reports</small></span></div>
+      <div class="menu-label">Manage</div>
+      <div class="menu-item disabled"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="lbl">Equipment Status<small>Devices &amp; health</small></span></div>
+      <div class="menu-item disabled"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6Z"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0"/></svg><span class="lbl">Alerts<small>Active notifications</small></span><span class="badge">3</span></div>
+      <div class="menu-item disabled"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6Z"/><path d="M15 2v5h5M9 13h6M9 17h6"/></svg><span class="lbl">Reports<small>Export data</small></span></div>
+      <div class="menu-item disabled"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9M4.6 9a1.7 1.7 0 0 0-.3-1.9M12 3v2M12 19v2"/></svg><span class="lbl">System Settings<small>Configuration</small></span></div>
+    </nav>
+    <div class="sidebar-card project-card">
+      <div class="eyebrow">Pilot Project</div>
+      <div class="proj">
+        <div class="proj-thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7de9c8" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></div>
+        <div><div class="proj-name">Maluku Solar Village</div><div class="proj-loc">Ambon, Maluku</div></div>
+      </div>
+    </div>
+    <div class="sidebar-card health-card">
+      <div class="eyebrow"><span class="dot"></span>System Health</div>
+      <div class="value">99%</div>
+      <p>All systems running within normal parameters.</p>
+    </div>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="topbar">
+      <div><h1 id="topbarTitle">Real-Time Monitoring Dashboard</h1><p class="sub" id="topbarSubtitle">Maluku Solar Village &middot; Off-grid hybrid &middot; Solar + Battery + Backup Generator</p></div>
+      <div class="topbar-right">
+        <div class="weather-chip"><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g></svg><div><div class="temp" id="weatherTemp">28&deg;C</div><div class="cond" id="weatherCond">Sunny</div></div></div>
+        <div class="clock-chip"><div class="time" id="clockTime">09:00 AM</div><div class="date" id="clockDate">Simulated day</div></div>
+        <button class="icon-btn" aria-label="Notifications" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6Z"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0"/></svg><span class="ping">3</span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </div>
+
+    <!-- ===================== OVERVIEW ===================== -->
+    <section class="view active" id="view-overview" data-view="overview">
+      <section class="kpi-strip" aria-label="Key metrics">
+        <div class="kpi"><div class="lbl">Total Capacity</div><div class="val">250<small>kWp</small></div><div class="delta up">DC installed</div></div>
+        <div class="kpi"><div class="lbl">Current Power</div><div class="val" id="ovKpiPower">0<small>kW</small></div><div class="delta up">Live</div></div>
+        <div class="kpi"><div class="lbl">Energy Today</div><div class="val" id="ovKpiToday">0<small>kWh</small></div><div class="delta up">Since midnight</div></div>
+        <div class="kpi"><div class="lbl">Energy This Month</div><div class="val">32,568<small>kWh</small></div><div class="delta up">&uarr; 18% vs last month</div></div>
+        <div class="kpi"><div class="lbl">CO&#8322; Saved</div><div class="val">18.7<small>Ton</small></div><div class="delta up">&uarr; 12% vs last month</div></div>
+        <div class="kpi status"><div class="lbl">System Status</div><div class="val"><span class="dot"></span>Operational</div><div class="delta up">0.8% downtime MTD</div></div>
+      </section>
+
+      <div class="content-grid">
+        <div class="panel span-8">
+          <div class="panel-head"><div><h2>System Overview</h2><p class="hint">Solar &rarr; inverter &rarr; battery &rarr; community load</p></div></div>
+          <div class="hero" id="ovHero"></div>
+        </div>
+        <div class="panel span-4">
+          <div class="panel-head"><div><h2>System Performance</h2><p class="hint">Live</p></div></div>
+          <div class="ring-row">
+            <div class="ring-wrap" id="ovPerfRing"></div>
+            <div class="ring-side">
+              <div class="r-item">Performance ratio &middot; <b id="ovPerfPR">92%</b></div>
+              <div class="r-item">Availability &middot; <b>99.2%</b></div>
+              <div class="r-item">Downtime &middot; <b>0.8%</b></div>
+            </div>
+          </div>
+          <div class="meter-list">
+            <div class="meter"><div class="m-top"><span class="m-name">Specific yield</span><span class="m-val" id="ovMYield">0 kWh/kWp</span></div><div class="m-track"><div class="m-fill" id="ovMYieldFill" style="width:0%; background:var(--accent-2);"></div></div></div>
+            <div class="meter"><div class="m-top"><span class="m-name">System efficiency</span><span class="m-val" id="ovMEff">96%</span></div><div class="m-track"><div class="m-fill" id="ovMEffFill" style="width:96%; background:var(--accent);"></div></div></div>
+            <div class="meter"><div class="m-top"><span class="m-name">Capacity factor</span><span class="m-val" id="ovMCap">0%</span></div><div class="m-track"><div class="m-fill" id="ovMCapFill" style="width:0%; background:var(--good);"></div></div></div>
+          </div>
+        </div>
+
+        <div class="panel span-4">
+          <div class="panel-head"><div><h2>Energy Generation</h2><p class="hint">Today, per hour</p></div><div class="range">Today</div></div>
+          <div class="chart-wrap" id="ovGenChart"></div>
+          <div class="legend"><span class="item"><span class="sw line" style="background:var(--accent);"></span>Solar output</span></div>
+        </div>
+        <div class="panel span-6">
+          <div class="panel-head"><div><h2>Energy Flow (Live)</h2><p class="hint">Where today&rsquo;s load is coming from</p></div></div>
+          <div class="donut-row">
+            <div class="ring-wrap" id="ovFlowDonut" style="width:100px;height:100px;"></div>
+            <div class="donut-legend" id="ovFlowLegend"></div>
+          </div>
+        </div>
+        <div class="panel span-2" style="justify-content:center;">
+          <div class="panel-head"><div><h2>Backup Generator</h2></div></div>
+          <div class="ring-side">
+            <div class="r-item">Status &middot; <b id="ovGenStatus">Standby</b></div>
+            <div class="r-item">Output &middot; <b id="ovGenVal">0 kW</b></div>
+          </div>
+        </div>
+
+        <div class="panel span-7">
+          <div class="panel-head"><div><h2>Equipment Status</h2><p class="hint">Devices &amp; health</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Equipment</th><th>Status</th><th class="num">Power</th><th>Health</th></tr></thead><tbody id="ovEqTable"></tbody></table></div>
+        </div>
+        <div class="panel span-5">
+          <div class="panel-head"><div><h2>Total Energy Summary</h2></div></div>
+          <div class="tile-grid" style="margin-bottom:14px;">
+            <div class="tile"><div class="t-lbl">Today</div><div class="t-val" id="ovSumToday">0<small>kWh</small></div></div>
+            <div class="tile"><div class="t-lbl">This week</div><div class="t-val">8,923<small>kWh</small></div></div>
+            <div class="tile"><div class="t-lbl">This month</div><div class="t-val">32,568<small>kWh</small></div></div>
+            <div class="tile"><div class="t-lbl">Since commissioning</div><div class="t-val">32.56<small>MWh</small></div></div>
+          </div>
+          <div class="panel-head" style="margin-bottom:10px;"><div><h2 style="font-size:12.5px;">Environmental Impact</h2></div></div>
+          <div class="tile-grid">
+            <div class="tile"><div class="t-lbl">CO&#8322; saved</div><div class="t-val">18.7<small>Ton</small></div></div>
+            <div class="tile"><div class="t-lbl">Trees equivalent</div><div class="t-val">213</div></div>
+            <div class="tile"><div class="t-lbl">Homes powered</div><div class="t-val">85</div></div>
+            <div class="tile"><div class="t-lbl">Fossil fuel saved</div><div class="t-val">7,890<small>L</small></div></div>
+          </div>
+        </div>
+
+        <div class="panel span-7"><div class="panel-head"><div><h2>Recent Alerts</h2><p class="hint">Last 24 hours</p></div></div><div class="alert-list" id="ovAlertList"></div></div>
+        <div class="panel span-5"><div class="panel-head"><div><h2>Weather Forecast</h2><p class="hint">Ambon, Maluku</p></div></div><div class="weather-row" id="ovWeatherRow"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== ENERGY MONITORING ===================== -->
+    <section class="view" id="view-energy" data-view="energy">
+      <section class="kpi-strip" aria-label="Key metrics">
+        <div class="kpi"><div class="lbl">Total Capacity</div><div class="val">250<small>kWp</small></div><div class="delta up">DC installed</div></div>
+        <div class="kpi"><div class="lbl">Current Power</div><div class="val" id="emKpiPower">0<small>kW</small></div><div class="delta up">AC output</div></div>
+        <div class="kpi"><div class="lbl">Today&rsquo;s Energy</div><div class="val" id="emKpiToday">0<small>kWh</small></div><div class="delta up">Since midnight</div></div>
+        <div class="kpi"><div class="lbl">This Month</div><div class="val">32,568<small>kWh</small></div><div class="delta up">&uarr; 18% vs last month</div></div>
+        <div class="kpi"><div class="lbl">CO&#8322; Saved</div><div class="val">18.7<small>Ton</small></div><div class="delta up">&uarr; 12% vs last month</div></div>
+        <div class="kpi status"><div class="lbl">System Status</div><div class="val"><span class="dot"></span>Operational</div><div class="delta up">All systems normal</div></div>
+      </section>
+
+      <div class="content-grid">
+        <div class="panel span-8">
+          <div class="panel-head"><div><h2>Real-Time Energy Flow</h2><p class="hint">Live power across the plant</p></div></div>
+          <div class="hero" id="emHero"></div>
+        </div>
+        <div class="panel span-4">
+          <div class="panel-head"><div><h2>Power Flow Mix</h2><p class="hint">Share of current load</p></div></div>
+          <div class="donut-row">
+            <div class="ring-wrap" id="emFlowDonut" style="width:110px;height:110px;"></div>
+            <div class="donut-legend" id="emFlowLegend"></div>
+          </div>
+        </div>
+
+        <div class="panel span-4"><div class="panel-head"><div><h2>Energy Generation (Daily)</h2></div><div class="range">Today</div></div><div class="chart-wrap" id="emGenChart"></div></div>
+        <div class="panel span-4"><div class="panel-head"><div><h2>Energy Consumption (Daily)</h2></div><div class="range">Today</div></div><div class="chart-wrap" id="emConChart"></div></div>
+        <div class="panel span-4">
+          <div class="panel-head"><div><h2>Battery Status</h2><p class="hint">Live state of charge</p></div></div>
+          <div class="batt-grid">
+            <div class="ring-wrap" id="emBattRing" style="width:118px;height:118px;"></div>
+            <div class="batt-stats">
+              <div class="batt-stat"><div class="s-lbl">Voltage</div><div class="s-val" id="emBattVoltage">51.2 V</div></div>
+              <div class="batt-stat"><div class="s-lbl">Current</div><div class="s-val" id="emBattCurrent">0 A</div></div>
+              <div class="batt-stat"><div class="s-lbl">Health</div><div class="s-val">95%</div></div>
+              <div class="batt-stat"><div class="s-lbl">Cycles</div><div class="s-val">245</div></div>
+              <div class="batt-stat"><div class="s-lbl">Temp</div><div class="s-val">28&deg;C</div></div>
+              <div class="batt-stat"><div class="s-lbl">Capacity</div><div class="s-val">500 kWh</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel span-7"><div class="panel-head"><div><h2>Equipment Status</h2></div></div><div class="table-scroll"><table><thead><tr><th>Equipment</th><th>Status</th><th class="num">Power</th><th>Health</th></tr></thead><tbody id="emEqTable"></tbody></table></div></div>
+        <div class="panel span-5">
+          <div class="panel-head"><div><h2>Energy Summary</h2></div></div>
+          <div class="tile-grid">
+            <div class="tile"><div class="t-lbl">Today</div><div class="t-val" id="emSumToday">0<small>kWh</small></div></div>
+            <div class="tile"><div class="t-lbl">This week</div><div class="t-val">8,923<small>kWh</small></div></div>
+            <div class="tile"><div class="t-lbl">This month</div><div class="t-val">32,568<small>kWh</small></div></div>
+            <div class="tile"><div class="t-lbl">Since commissioning</div><div class="t-val">32.56<small>MWh</small></div></div>
+          </div>
+        </div>
+        <div class="panel span-7"><div class="panel-head"><div><h2>Recent Alerts</h2></div></div><div class="alert-list" id="emAlertList"></div></div>
+        <div class="panel span-5"><div class="panel-head"><div><h2>Weather Forecast</h2></div></div><div class="weather-row" id="emWeatherRow"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== PERFORMANCE MONITORING ===================== -->
+    <section class="view" id="view-performance" data-view="performance">
+      <section class="kpi-strip" aria-label="Key metrics">
+        <div class="kpi"><div class="lbl">Performance Ratio</div><div class="val" id="pmKpiPR">0<small>%</small></div><div class="delta up">Live</div></div>
+        <div class="kpi"><div class="lbl">Specific Yield</div><div class="val" id="pmKpiYield">0<small>kWh/kWp</small></div><div class="delta up">Today so far</div></div>
+        <div class="kpi"><div class="lbl">System Efficiency</div><div class="val" id="pmKpiEff">96<small>%</small></div><div class="delta up">Live</div></div>
+        <div class="kpi"><div class="lbl">Availability</div><div class="val">99.2<small>%</small></div><div class="delta up">&uarr; 0.5% vs yesterday</div></div>
+        <div class="kpi"><div class="lbl">Capacity Factor</div><div class="val" id="pmKpiCap">0<small>%</small></div><div class="delta up">Live</div></div>
+        <div class="kpi"><div class="lbl">Downtime</div><div class="val">0.8<small>%</small></div><div class="delta up">&darr; 0.2% vs yesterday</div></div>
+      </section>
+
+      <div class="content-grid">
+        <div class="panel span-8">
+          <div class="panel-head"><div><h2>Performance Overview</h2><p class="hint">Installed capacity vs current load</p></div></div>
+          <div class="hero" id="pmHero" style="min-height:200px;"></div>
+        </div>
+        <div class="panel span-4">
+          <div class="panel-head"><div><h2>Capacity Factor</h2><p class="hint">Target &ge; 15%</p></div></div>
+          <div class="ring-row" style="justify-content:center;"><div class="ring-wrap" id="pmCapGauge"></div></div>
+        </div>
+
+        <div class="panel span-4"><div class="panel-head"><div><h2>Performance Ratio (PR)</h2><p class="hint">vs &ge;80% target</p></div></div><div class="chart-wrap" id="pmPRChart"></div><div class="legend"><span class="item"><span class="sw line" style="background:var(--accent);"></span>PR %</span><span class="item"><span class="sw dash"></span>Target 80%</span></div></div>
+        <div class="panel span-4"><div class="panel-head"><div><h2>Performance Distribution</h2><p class="hint">This month, by energy</p></div></div><div class="donut-row"><div class="ring-wrap" id="pmDistDonut" style="width:110px;height:110px;"></div><div class="donut-legend" id="pmDistLegend"></div></div></div>
+        <div class="panel span-4"><div class="panel-head"><div><h2>Loss Breakdown</h2><p class="hint">18.7 kWh/kWp, this month</p></div></div><div class="donut-row"><div class="ring-wrap" id="pmLossDonut" style="width:110px;height:110px;"></div><div class="donut-legend" id="pmLossLegend"></div></div></div>
+
+        <div class="panel span-8"><div class="panel-head"><div><h2>Energy Performance (Daily)</h2></div></div><div class="chart-wrap" id="pmEnergyPerfChart"></div><div class="legend"><span class="item"><span class="sw line" style="background:var(--accent);"></span>Actual</span><span class="item"><span class="sw line" style="background:var(--warning);"></span>Expected</span><span class="item"><span class="sw line" style="background:var(--accent-2);"></span>Irradiance</span></div></div>
+        <div class="panel span-4"><div class="panel-head"><div><h2>Specific Yield (Daily)</h2></div></div><div class="chart-wrap" id="pmYieldChart"></div></div>
+
+        <div class="panel span-12"><div class="panel-head"><div><h2>Performance Trend</h2><p class="hint">This simulated month, sampled hourly</p></div></div><div class="chart-wrap" id="pmTrendChart"></div><div class="legend"><span class="item"><span class="sw line" style="background:var(--accent);"></span>Performance ratio (%)</span><span class="item"><span class="sw line" style="background:var(--accent-2);"></span>Specific yield (% of 6 kWh/kWp target)</span></div></div>
+
+        <div class="panel span-7">
+          <div class="panel-head"><div><h2>Performance Metrics Summary</h2></div></div>
+          <div class="tile-grid">
+            <div class="tile"><div class="t-lbl">Total Energy</div><div class="t-val" id="pmSumEnergy">0<small>kWh</small></div></div>
+            <div class="tile"><div class="t-lbl">Avg PR</div><div class="t-val" id="pmSumPR">0<small>%</small></div></div>
+            <div class="tile"><div class="t-lbl">Avg Yield</div><div class="t-val" id="pmSumYield">0<small>kWh/kWp</small></div></div>
+            <div class="tile"><div class="t-lbl">System Efficiency</div><div class="t-val" id="pmSumEff">96<small>%</small></div></div>
+          </div>
+        </div>
+        <div class="panel span-5"><div class="panel-head"><div><h2>Top Performing Strings</h2><p class="hint">Today, by PR</p></div></div><div class="zone-list" id="pmStringList"></div></div>
+
+        <div class="panel span-7"><div class="panel-head"><div><h2>Recent Performance Alerts</h2></div></div><div class="alert-list" id="pmAlertList"></div></div>
+        <div class="panel span-5 system-health">
+          <div class="panel-head"><div><h2>System Health</h2></div></div>
+          <div class="value" style="font-family:var(--font-mono); font-size:26px; font-weight:700; color:var(--good);">Excellent</div>
+          <p style="color:var(--text-secondary); font-size:12px; margin-top:6px;">All systems performing within optimal parameters.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function html(tag, cls, inner){ var e = document.createElement(tag); if (cls) e.className = cls; if (inner !== undefined) e.innerHTML = inner; return e; }
+  function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+
+  function smoothPath(pts){
+    if (pts.length < 2) return "";
+    var d = "M " + pts[0][0] + "," + pts[0][1];
+    for (var i = 0; i < pts.length - 1; i++){
+      var p0 = pts[i === 0 ? 0 : i - 1], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += " C " + c1x + "," + c1y + " " + c2x + "," + c2y + " " + p2[0] + "," + p2[1];
+    }
+    return d;
+  }
+
+  /* ---------- Area chart ---------- */
+  function buildAreaChart(container, opts){
+    var W = 640, H = 190, padL = 34, padR = 8, padT = 10, padB = 22;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var maxY = opts.maxY, n = opts.labels.length;
+    function xAt(i){ return padL + (plotW * i) / (n - 1); }
+    function yAt(v){ return padT + plotH - (plotH * v) / maxY; }
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.ariaLabel || "" });
+    var steps = opts.yTicks || 4;
+    for (var s = 0; s <= steps; s++){
+      var v = (maxY / steps) * s, y = yAt(v);
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "var(--grid-line)", "stroke-width": 1 }));
+      var t = el("text", { x: padL - 8, y: y + 3, "text-anchor": "end", "font-size": 9.5, fill: "var(--text-muted)", "font-family": "var(--font-mono)" });
+      t.textContent = v >= 1000 ? (v/1000).toFixed(v%1000===0?0:1) + "k" : Math.round(v);
+      svg.appendChild(t);
+    }
+    opts.labels.forEach(function(lbl, i){
+      if (opts.xEvery && i % opts.xEvery !== 0) return;
+      var t = el("text", { x: xAt(i), y: H - 6, "text-anchor": "middle", "font-size": 9.5, fill: "var(--text-muted)", "font-family": "var(--font-mono)" });
+      t.textContent = lbl; svg.appendChild(t);
+    });
+    var gid = "grad-" + Math.random().toString(36).slice(2);
+    var defs = el("defs", {}), grad = el("linearGradient", { id: gid, x1: "0", y1: "0", x2: "0", y2: "1" });
+    grad.appendChild(el("stop", { offset: "0%", "stop-color": opts.color, "stop-opacity": 0.28 }));
+    grad.appendChild(el("stop", { offset: "100%", "stop-color": opts.color, "stop-opacity": 0.02 }));
+    defs.appendChild(grad); svg.appendChild(defs);
+    if (opts.reference){
+      var rpts = opts.reference.map(function(v,i){ return [xAt(i), yAt(v)]; });
+      svg.appendChild(el("path", { d: smoothPath(rpts), fill: "none", stroke: "var(--text-muted)", "stroke-width": 1.6, "stroke-dasharray": "4 4", opacity: 0.75 }));
+    }
+    var pts = opts.data.map(function(v, i){ return [xAt(i), yAt(v)]; });
+    var areaD = smoothPath(pts) + " L " + xAt(n - 1) + "," + yAt(0) + " L " + xAt(0) + "," + yAt(0) + " Z";
+    svg.appendChild(el("path", { d: areaD, fill: "url(#" + gid + ")", stroke: "none" }));
+    svg.appendChild(el("path", { d: smoothPath(pts), fill: "none", stroke: opts.color, "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    var peakI = opts.data.indexOf(Math.max.apply(null, opts.data));
+    if (opts.data[peakI] > 0){
+      var peak = pts[peakI];
+      svg.appendChild(el("circle", { cx: peak[0], cy: peak[1], r: 4.5, fill: opts.color, stroke: "var(--panel)", "stroke-width": 2 }));
+      var lbl = el("text", { x: Math.min(Math.max(peak[0], padL+26), W-padR-26), y: peak[1] - 10, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "var(--text-primary)", "font-family": "var(--font-mono)" });
+      lbl.textContent = fmt(opts.data[peakI]) + (opts.unit || "");
+      svg.appendChild(lbl);
+    }
+    var hoverLine = el("line", { x1: 0, x2: 0, y1: padT, y2: H - padB, stroke: "var(--text-secondary)", "stroke-width": 1, opacity: 0 });
+    svg.appendChild(hoverLine);
+    var hoverDot = el("circle", { r: 4.5, fill: opts.color, stroke: "var(--panel)", "stroke-width": 2, opacity: 0 });
+    svg.appendChild(hoverDot);
+    var hitRect = el("rect", { x: padL, y: 0, width: plotW, height: H, fill: "transparent" });
+    svg.appendChild(hitRect);
+    container.innerHTML = ""; container.appendChild(svg);
+    var tip = html("div", "tooltip"); container.appendChild(tip);
+    hitRect.addEventListener("mousemove", function(e){
+      var rect = svg.getBoundingClientRect(), scaleX = W / rect.width;
+      var localX = (e.clientX - rect.left) * scaleX;
+      var i = Math.round(((localX - padL) / plotW) * (n - 1));
+      i = Math.max(0, Math.min(n - 1, i));
+      var px = xAt(i), py = yAt(opts.data[i]);
+      hoverLine.setAttribute("x1", px); hoverLine.setAttribute("x2", px); hoverLine.setAttribute("opacity", 0.5);
+      hoverDot.setAttribute("cx", px); hoverDot.setAttribute("cy", py); hoverDot.setAttribute("opacity", 1);
+      var scaleContainer = rect.width / W;
+      tip.style.left = (px * scaleContainer) + "px"; tip.style.top = (py * (rect.height / H)) + "px";
+      tip.innerHTML = '<div class="t-label">' + opts.labels[i] + '</div><div class="t-val">' + fmt(opts.data[i]) + (opts.unit || "") + '</div>';
+      tip.classList.add("show");
+    });
+    hitRect.addEventListener("mouseleave", function(){ hoverLine.setAttribute("opacity", 0); hoverDot.setAttribute("opacity", 0); tip.classList.remove("show"); });
+  }
+
+  /* ---------- Multi-line chart ---------- */
+  function buildMultiLineChart(container, opts){
+    var W = 1200, H = 210, padL = 34, padR = 60, padT = 14, padB = 24;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var maxY = opts.maxY, n = opts.labels.length;
+    function xAt(i){ return padL + (plotW * i) / (n - 1); }
+    function yAt(v){ return padT + plotH - (plotH * v) / maxY; }
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.ariaLabel || "" });
+    var steps = opts.yTicks || 4;
+    for (var s = 0; s <= steps; s++){
+      var v = (maxY / steps) * s, y = yAt(v);
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "var(--grid-line)", "stroke-width": 1 }));
+      var t = el("text", { x: padL - 8, y: y + 3, "text-anchor": "end", "font-size": 9.5, fill: "var(--text-muted)", "font-family": "var(--font-mono)" });
+      t.textContent = Math.round(v) + (opts.unit || ""); svg.appendChild(t);
+    }
+    opts.labels.forEach(function(lbl, i){
+      if (opts.xEvery && i % opts.xEvery !== 0) return;
+      var t = el("text", { x: xAt(i), y: H - 6, "text-anchor": "middle", "font-size": 9.5, fill: "var(--text-muted)", "font-family": "var(--font-mono)" });
+      t.textContent = lbl; svg.appendChild(t);
+    });
+    if (n < 2){ container.innerHTML = ""; container.appendChild(svg); return; }
+    var endYs = [];
+    opts.series.forEach(function(ser){
+      var pts = ser.data.map(function(v, i){ return [xAt(i), yAt(v)]; });
+      svg.appendChild(el("path", { d: smoothPath(pts), fill: "none", stroke: ser.color, "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      var last = pts[pts.length - 1];
+      svg.appendChild(el("circle", { cx: last[0], cy: last[1], r: 4.5, fill: ser.color, stroke: "var(--panel)", "stroke-width": 2 }));
+      endYs.push({ y: last[1], x: last[0], ser: ser });
+    });
+    endYs.sort(function(a, b){ return a.y - b.y; });
+    for (var i = 1; i < endYs.length; i++){ if (endYs[i].y - endYs[i - 1].y < 14) endYs[i].y = endYs[i - 1].y + 14; }
+    endYs.forEach(function(e){
+      var t = el("text", { x: e.x + 9, y: e.y + 3.5, "font-size": 10.5, "font-weight": 700, fill: "var(--text-primary)", "font-family": "var(--font-mono)" });
+      t.textContent = Math.round(e.ser.data[e.ser.data.length - 1]) + (opts.unit || ""); svg.appendChild(t);
+    });
+    var hoverLine = el("line", { x1: 0, x2: 0, y1: padT, y2: H - padB, stroke: "var(--text-secondary)", "stroke-width": 1, opacity: 0 });
+    svg.appendChild(hoverLine);
+    var hoverDots = opts.series.map(function(ser){ var d = el("circle", { r: 4.5, fill: ser.color, stroke: "var(--panel)", "stroke-width": 2, opacity: 0 }); svg.appendChild(d); return d; });
+    var hitRect = el("rect", { x: padL, y: 0, width: plotW, height: H, fill: "transparent" });
+    svg.appendChild(hitRect);
+    container.innerHTML = ""; container.appendChild(svg);
+    var tip = html("div", "tooltip"); container.appendChild(tip);
+    hitRect.addEventListener("mousemove", function(e){
+      var rect = svg.getBoundingClientRect(), scaleX = W / rect.width;
+      var localX = (e.clientX - rect.left) * scaleX;
+      var i = Math.round(((localX - padL) / plotW) * (n - 1));
+      i = Math.max(0, Math.min(n - 1, i));
+      var px = xAt(i), rows = "";
+      hoverLine.setAttribute("x1", px); hoverLine.setAttribute("x2", px); hoverLine.setAttribute("opacity", 0.5);
+      opts.series.forEach(function(ser, si){
+        var py = yAt(ser.data[i]);
+        hoverDots[si].setAttribute("cx", px); hoverDots[si].setAttribute("cy", py); hoverDots[si].setAttribute("opacity", 1);
+        rows += '<div style="display:flex;align-items:center;gap:6px;margin-top:' + (si ? 4 : 0) + 'px;"><span style="width:7px;height:7px;border-radius:50%;background:' + ser.color + ';display:inline-block;"></span><span style="color:var(--text-secondary);">' + ser.label + '</span><b style="margin-left:auto;padding-left:10px;font-family:var(--font-mono);">' + fmt(ser.data[i]) + (opts.unit || "") + '</b></div>';
+      });
+      var scaleContainer = rect.width / W;
+      var topY = Math.min.apply(null, opts.series.map(function(s){ return yAt(s.data[i]); }));
+      tip.style.left = (px * scaleContainer) + "px"; tip.style.top = (topY * (rect.height / H)) + "px";
+      tip.innerHTML = '<div class="t-label">' + opts.labels[i] + '</div>' + rows;
+      tip.classList.add("show");
+    });
+    hitRect.addEventListener("mouseleave", function(){ hoverLine.setAttribute("opacity", 0); hoverDots.forEach(function(d){ d.setAttribute("opacity", 0); }); tip.classList.remove("show"); });
+  }
+
+  /* ---------- Donut / ring gauge ---------- */
+  function resolveColor(c){ return c.indexOf("var(") === 0 ? getComputedStyle(document.documentElement).getPropertyValue(c.slice(4,-1)).trim() : c; }
+  function buildDonut(container, opts){
+    var size = 116, stroke = 15, r = (size - stroke) / 2, c = size / 2, circ = 2 * Math.PI * r, gap = 3;
+    var segments = opts.segments;
+    var total = segments.reduce(function(a,s){ return a + s.value; }, 0);
+    var svg = el("svg", { viewBox: "0 0 " + size + " " + size, role: "img" });
+    svg.appendChild(el("circle", { cx: c, cy: c, r: r, fill: "none", stroke: "rgba(255,255,255,0.05)", "stroke-width": stroke }));
+    var offset = 0, g = el("g", { transform: "rotate(-90 " + c + " " + c + ")" });
+    segments.forEach(function(seg){
+      var len = total > 0 ? (seg.value / total) * circ : 0;
+      var dash = Math.max(len - gap, 0);
+      g.appendChild(el("circle", { cx: c, cy: c, r: r, fill: "none", stroke: resolveColor(seg.color), "stroke-width": stroke, "stroke-dasharray": dash + " " + (circ - dash), "stroke-dashoffset": -offset, "stroke-linecap": "butt" }));
+      offset += len;
+    });
+    svg.appendChild(g);
+    container.innerHTML = ""; container.appendChild(svg);
+    if (opts.centerValue || opts.centerLabel){
+      var center = html("div", "ring-center");
+      center.innerHTML = '<div class="n" style="font-size:' + (opts.centerSize||20) + 'px;">' + (opts.centerValue||"") + '</div><div class="l">' + (opts.centerLabel||"") + '</div>';
+      container.appendChild(center);
+    }
+  }
+  function buildRingGauge(container, opts){
+    var value = Math.max(0, Math.min(opts.max, opts.value));
+    buildDonut(container, {
+      segments: [{ value: value, color: opts.color }, { value: Math.max(0.001, opts.max - value), color: "rgba(255,255,255,0.06)" }],
+      centerValue: Math.round(value) + "%", centerLabel: opts.label, centerSize: 20
+    });
+  }
+  function buildLegend(container, segments, total){
+    container.innerHTML = "";
+    segments.forEach(function(seg){
+      var pct = total > 0 ? Math.round((seg.value/total)*100) : 0;
+      var row = html("div", "dl-item");
+      row.innerHTML = '<span class="sw" style="background:' + resolveColor(seg.color) + '"></span><span class="dl-name">' + seg.label + '</span><span class="dl-val">' + pct + '%</span>';
+      container.appendChild(row);
+    });
+  }
+
+  /* ---------- Village hero illustration (reused across pages) ---------- */
+  function buildVillageSVG(){
+    var W = 900, H = 420;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "xMidYMid slice", role: "img", "aria-label": "Illustration of a solar-powered coastal village" });
+    var defs = el("defs", {});
+    var sky = el("linearGradient", { id: "sky-" + Math.random().toString(36).slice(2), x1: "0", y1: "0", x2: "0", y2: "1" });
+    var skyId = sky.id;
+    sky.appendChild(el("stop", { offset: "0%", "stop-color": "#0d2c4f" }));
+    sky.appendChild(el("stop", { offset: "55%", "stop-color": "#123a5e" }));
+    sky.appendChild(el("stop", { offset: "100%", "stop-color": "#0a2036" }));
+    defs.appendChild(sky);
+    var sea = el("linearGradient", { id: "sea-" + Math.random().toString(36).slice(2), x1: "0", y1: "0", x2: "0", y2: "1" });
+    var seaId = sea.id;
+    sea.appendChild(el("stop", { offset: "0%", "stop-color": "#0f4a63" }));
+    sea.appendChild(el("stop", { offset: "100%", "stop-color": "#083046" }));
+    defs.appendChild(sea);
+    var glow = el("radialGradient", { id: "glow-" + Math.random().toString(36).slice(2) });
+    var glowId = glow.id;
+    glow.appendChild(el("stop", { offset: "0%", "stop-color": "#ffe29a", "stop-opacity": 0.85 }));
+    glow.appendChild(el("stop", { offset: "100%", "stop-color": "#ffe29a", "stop-opacity": 0 }));
+    defs.appendChild(glow);
+    var panelGrad = el("linearGradient", { id: "panel-" + Math.random().toString(36).slice(2), x1: "0", y1: "0", x2: "1", y2: "1" });
+    var panelId = panelGrad.id;
+    panelGrad.appendChild(el("stop", { offset: "0%", "stop-color": "#2d6fb8" }));
+    panelGrad.appendChild(el("stop", { offset: "100%", "stop-color": "#12335a" }));
+    defs.appendChild(panelGrad);
+    svg.appendChild(defs);
+
+    svg.appendChild(el("rect", { x:0, y:0, width:W, height:H, fill:"url(#" + skyId + ")" }));
+    svg.appendChild(el("circle", { cx: 740, cy: 90, r: 120, fill: "url(#" + glowId + ")" }));
+    svg.appendChild(el("circle", { cx: 740, cy: 90, r: 34, fill: "#ffd76a" }));
+    svg.appendChild(el("path", { d: "M0 235 Q120 195 260 225 T520 220 T900 235 V300 H0 Z", fill: "#163f5c", opacity: 0.8 }));
+    svg.appendChild(el("rect", { x:0, y:255, width:W, height:H-255, fill:"url(#" + seaId + ")" }));
+    for (var wv=0; wv<6; wv++){
+      svg.appendChild(el("path", { d: "M0 " + (280 + wv*22) + " Q 60 " + (274+wv*22) + " 120 " + (280+wv*22) + " T 240 " + (280+wv*22) + " T 360 " + (280+wv*22) + " T 480 " + (280+wv*22) + " T 600 " + (280+wv*22) + " T 720 " + (280+wv*22) + " T 840 " + (280+wv*22) + " T 900 " + (280+wv*22), fill:"none", stroke:"rgba(255,255,255,0.06)", "stroke-width": 1.4 }));
+    }
+    svg.appendChild(el("line", { x1: 830, y1: 300, x2: 830, y2: 190, stroke: "#7f95ab", "stroke-width": 3 }));
+    var turbG = el("g", { transform: "translate(830,190)" });
+    [0,120,240].forEach(function(rot){ turbG.appendChild(el("ellipse", { cx: 0, cy: -22, rx: 5, ry: 22, fill: "#c7d3df", transform: "rotate(" + rot + ")" })); });
+    turbG.appendChild(el("circle", { cx:0, cy:0, r:4, fill:"#c7d3df" }));
+    svg.appendChild(turbG);
+    svg.appendChild(el("path", { d: "M0 300 Q450 270 900 300 V420 H0 Z", fill: "#0b1d30" }));
+
+    function house(x, y, w){
+      var g = el("g", { transform: "translate(" + x + "," + y + ")" });
+      g.appendChild(el("rect", { x: 0, y: 26, width: w, height: 30, rx: 2, fill: "#16324d" }));
+      g.appendChild(el("polygon", { points: "-6,26 " + (w/2) + ",4 " + (w+6) + ",26", fill: "#0e2338" }));
+      var rows = 2, cols = 4, pw = (w-8)/cols, ph = 7;
+      for (var r=0;r<rows;r++){ for (var c=0;c<cols;c++){ g.appendChild(el("rect", { x: 4 + c*pw, y: 12 + r*(ph+2) - r*2, width: pw-1.5, height: ph, rx:1, fill:"url(#" + panelId + ")", stroke:"#0a2036", "stroke-width":0.6 })); } }
+      return g;
+    }
+    svg.appendChild(house(90, 220, 120));
+    svg.appendChild(house(240, 236, 100));
+    svg.appendChild(house(560, 238, 110));
+    svg.appendChild(house(690, 222, 95));
+
+    function palm(x,y,scale){
+      var g = el("g", { transform: "translate(" + x + "," + y + ") scale(" + scale + ")" });
+      g.appendChild(el("path", { d: "M0 0 C -2 -18 2 -34 -3 -48", fill:"none", stroke:"#0a2136", "stroke-width":3.4, "stroke-linecap":"round" }));
+      [[-3,-48,-24,-58],[-3,-48,18,-56],[-3,-48,-3,-64],[-3,-48,-16,-40],[-3,-48,10,-38]].forEach(function(p){
+        g.appendChild(el("path", { d: "M"+p[0]+" "+p[1]+" Q "+((p[0]+p[2])/2)+" "+(Math.min(p[1],p[3])-8)+" "+p[2]+" "+p[3], fill:"none", stroke:"#1c4a34", "stroke-width":5, "stroke-linecap":"round" }));
+      });
+      return g;
+    }
+    svg.appendChild(palm(50, 300, 0.9));
+    svg.appendChild(palm(410, 300, 0.75));
+    svg.appendChild(palm(480, 305, 0.6));
+    svg.appendChild(palm(850, 300, 0.85));
+
+    var battBlock = el("g", { transform: "translate(340,232)" });
+    for (var b=0;b<3;b++){
+      battBlock.appendChild(el("rect", { x: b*46, y: 0, width: 40, height: 44, rx: 3, fill: "#0f2a44", stroke: "rgba(34,211,165,0.5)", "stroke-width": 1 }));
+      battBlock.appendChild(el("rect", { x: b*46+6, y: 8, width: 28, height: 5, rx: 2, fill: "#22d3a5", opacity: 0.85 }));
+      battBlock.appendChild(el("rect", { x: b*46+6, y: 17, width: 28, height: 5, rx: 2, fill: "#22d3a5", opacity: 0.55 }));
+      battBlock.appendChild(el("rect", { x: b*46+6, y: 26, width: 20, height: 5, rx: 2, fill: "#22d3a5", opacity: 0.3 }));
+    }
+    svg.appendChild(battBlock);
+    svg.appendChild(el("path", { d: "M150 250 Q 260 270 340 254", fill:"none", stroke:"#22d3a5", "stroke-width":1.6, opacity:0.55, "stroke-dasharray":"3 4" }));
+    svg.appendChild(el("path", { d: "M460 254 Q 560 270 610 250", fill:"none", stroke:"#38bdf8", "stroke-width":1.6, opacity:0.55, "stroke-dasharray":"3 4" }));
+    return svg;
+  }
+
+  function mountHero(containerId, pinsHTML, badge){
+    var host = document.getElementById(containerId);
+    host.innerHTML = "";
+    host.appendChild(buildVillageSVG());
+    if (badge){ var b = html("div", "hero-badge", '<span class="dot"></span>' + badge); host.appendChild(b); }
+    var pins = html("div", "hero-pins", pinsHTML);
+    host.appendChild(pins);
+  }
+
+  /* ---------- Shared static data ---------- */
+  var sunIcon = '<circle cx="12" cy="12" r="5" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g>';
+  var partlyIcon = '<circle cx="8" cy="9" r="3.4" fill="#f5b83d"/><path d="M9 18a4 4 0 0 1-.4-7.98A5 5 0 0 1 18 9.6 4.5 4.5 0 0 1 19.5 18.4H9Z" fill="none" stroke="#93a9c4" stroke-width="1.7"/>';
+  var rainIcon = '<path d="M7 15a4 4 0 0 1-.6-7.96A5 5 0 0 1 16 5.2 4.5 4.5 0 0 1 17.5 14.9H7Z" fill="none" stroke="#93a9c4" stroke-width="1.8"/><g stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"><path d="M8 18v3M12 18v3M16 18v3"/></g>';
+  var weatherDays = [
+    { d: "SUN", t: "30&deg;", c: "Sunny", ic: sunIcon },
+    { d: "MON", t: "29&deg;", c: "Partly cloudy", ic: partlyIcon },
+    { d: "TUE", t: "28&deg;", c: "Light rain", ic: rainIcon },
+    { d: "WED", t: "31&deg;", c: "Sunny", ic: sunIcon }
+  ];
+  function weatherRowHTML(){
+    return weatherDays.map(function(w){
+      return '<div class="wday"><div class="w-name">' + w.d + '</div><svg viewBox="0 0 24 24">' + w.ic + '</svg><div class="w-temp">' + w.t + '</div><div class="w-cond">' + w.c + '</div></div>';
+    }).join("");
+  }
+
+  function buildEquipmentRows(state){
+    var rows = [
+      ["Solar Panels (PV)", state.solarKW.toFixed(0) + " kW", 98],
+      ["Inverter", state.inverterKW.toFixed(0) + " kW", 97],
+      ["Battery Storage", state.batteryKWh.toFixed(0) + " kWh", 95],
+      ["Charge Controller", "50 kW", 96],
+      ["Monitoring System", "10 kW", 99]
+    ];
+    return rows.map(function(r){
+      return '<tr><td class="eq-name">' + r[0] + '</td><td><span class="pill good"><span class="dot" style="background:var(--good);"></span>Operational</span></td><td class="num">' + r[1] + '</td><td><div class="health-mini"><div class="m-track"><div class="m-fill" style="width:' + r[2] + '%;"></div></div><span>' + r[2] + '%</span></div></td></tr>';
+    }).join("");
+  }
+
+  var alertIcons = {
+    critical: 'M12 9v4m0 4h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L14 3.9a2 2 0 0 0-3.4 0Z',
+    warning: 'M12 9v4m0 4h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L14 3.9a2 2 0 0 0-3.4 0Z',
+    info: 'M12 8v4l3 2M12 3a9 9 0 1 0 9 9',
+    good: 'M20 6 9 17l-5-5'
+  };
+  function renderAlertRow(a){
+    return '<div class="alert ' + a.level + '"><div class="a-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + alertIcons[a.level] + '"/></svg></div><div><div class="a-title">' + a.title + '</div><div class="a-sub">' + a.detail + '</div></div><div class="a-time">' + a.time + '</div></div>';
+  }
+
+  /* ---------- Central state + simulation ---------- */
+  var CAPACITY_KWP = 250, INVERTER_MAX_KW = 200, BATTERY_MAX_KWH = 500, LOW_SOC_THRESHOLD = 25;
+
+  var state = {
+    virtualMinutes: 9 * 60,
+    solarKW: 0, inverterKW: 0, loadKW: 150,
+    batterySoC: 72, batteryKWh: 360, batteryVoltage: 51.2, batteryCurrent: 0,
+    generatorKW: 0, generatorActive: false,
+    performanceRatio: 90, specificYield: 0, systemEfficiency: 96, capacityFactor: 18,
+    todayEnergyKWh: 0,
+    alerts: [
+      { time: "10:25 AM", level: "critical", title: "High Battery Temperature", detail: "Battery Room" },
+      { time: "09:15 AM", level: "info", title: "Load Increased", detail: "Community Zone 2" },
+      { time: "08:30 AM", level: "info", title: "System Check Reminder", detail: "Maintenance" }
+    ],
+    _generatorAlertFired: false
+  };
+
+  function solarCurve(minutes){
+    var hours = (minutes / 60) % 24;
+    if (hours < 6 || hours > 18.5) return 0;
+    var t = (hours - 6) / (18.5 - 6);
+    var bell = Math.sin(t * Math.PI);
+    return Math.max(0, CAPACITY_KWP * Math.pow(bell, 1.4) * (0.94 + Math.random() * 0.08));
+  }
+  function loadCurve(minutes){
+    var hours = (minutes / 60) % 24;
+    var morning = 40 * Math.exp(-Math.pow(hours - 7, 2) / 4);
+    var evening = 60 * Math.exp(-Math.pow(hours - 19, 2) / 6);
+    return 130 + morning + evening + (Math.random() * 10 - 5);
+  }
+  function currentClockLabel(){
+    var h = Math.floor(state.virtualMinutes / 60), m = Math.floor(state.virtualMinutes % 60);
+    var period = h < 12 ? "AM" : "PM", h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ":" + (m < 10 ? "0" : "") + m + " " + period;
+  }
+
+  var VIRTUAL_DAY_MS = 2 * 60 * 1000;
+  var MINUTES_PER_MS = 1440 / VIRTUAL_DAY_MS;
+  function advanceVirtualClock(virtualMinutesDelta){
+    state.virtualMinutes += virtualMinutesDelta;
+    if (state.virtualMinutes >= 1440){ state.virtualMinutes -= 1440; state.todayEnergyKWh = 0; }
+  }
+
+  function tick(realMsElapsed){
+    var virtualMinutesDelta = realMsElapsed * MINUTES_PER_MS;
+    var virtualHoursDelta = virtualMinutesDelta / 60;
+    advanceVirtualClock(virtualMinutesDelta);
+    state.solarKW = solarCurve(state.virtualMinutes);
+    state.inverterKW = Math.min(INVERTER_MAX_KW, state.solarKW * 0.97);
+    state.loadKW = loadCurve(state.virtualMinutes);
+
+    var netKW = state.inverterKW - state.loadKW;
+    var socDeltaPerTick = (netKW * virtualHoursDelta / BATTERY_MAX_KWH) * 100;
+    state.batterySoC = Math.max(20, Math.min(100, state.batterySoC + socDeltaPerTick));
+    state.batteryKWh = (state.batterySoC / 100) * BATTERY_MAX_KWH;
+    state.batteryVoltage = 48 + (state.batterySoC / 100) * 6;
+    state.batteryCurrent = -(netKW / state.batteryVoltage) * 10;
+
+    state.generatorActive = state.batterySoC <= LOW_SOC_THRESHOLD;
+    state.generatorKW = state.generatorActive ? 100 : 0;
+    if (state.generatorActive && !state._generatorAlertFired){
+      state.alerts.unshift({ time: currentClockLabel(), level: "warning", title: "Backup Generator Started", detail: "Battery SoC below 25%" });
+      state._generatorAlertFired = true;
+    }
+    if (!state.generatorActive) state._generatorAlertFired = false;
+
+    if (state.solarKW > 5){
+      state.performanceRatio = Math.max(60, Math.min(98, 92 + (Math.random() * 6 - 3)));
+    }
+    state.specificYield = state.todayEnergyKWh / CAPACITY_KWP;
+    state.systemEfficiency = state.solarKW > 1 ? Math.round((state.inverterKW / state.solarKW) * 1000) / 10 : 96;
+    state.capacityFactor = (state.inverterKW / CAPACITY_KWP) * 100;
+    state.todayEnergyKWh += state.inverterKW * virtualHoursDelta;
+  }
+
+  /* ---------- View switching ---------- */
+  var VIEW_META = {
+    overview: { title: "Real-Time Monitoring Dashboard", subtitle: "Maluku Solar Village · Off-grid hybrid · Solar + Battery + Backup Generator" },
+    energy: { title: "Energy Monitoring Dashboard", subtitle: "Real-time monitoring & intelligent management system" },
+    performance: { title: "Performance Monitoring Dashboard", subtitle: "Real-time performance analysis & optimization" }
+  };
+  function activeViewName(){ var e = document.querySelector(".view.active"); return e ? e.dataset.view : "overview"; }
+  function switchView(viewName){
+    var views = document.querySelectorAll(".view");
+    for (var i = 0; i < views.length; i++) views[i].classList.toggle("active", views[i].dataset.view === viewName);
+    var items = document.querySelectorAll(".menu-item[data-view]");
+    for (var j = 0; j < items.length; j++) items[j].classList.toggle("active", items[j].dataset.view === viewName);
+    document.getElementById("topbarTitle").textContent = VIEW_META[viewName].title;
+    document.getElementById("topbarSubtitle").textContent = VIEW_META[viewName].subtitle;
+    renderActiveView();
+  }
+  document.querySelectorAll(".menu-item[data-view]").forEach(function(item){
+    item.addEventListener("click", function(){ switchView(item.dataset.view); });
+    item.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); switchView(item.dataset.view); } });
+  });
+
+  /* ---------- Per-page render functions ---------- */
+  function renderOverview(state){
+    document.getElementById("ovKpiPower").innerHTML = fmt(state.inverterKW) + "<small>kW</small>";
+    document.getElementById("ovKpiToday").innerHTML = fmt(state.todayEnergyKWh) + "<small>kWh</small>";
+    document.getElementById("ovSumToday").innerHTML = fmt(state.todayEnergyKWh) + "<small>kWh</small>";
+
+    mountHero("ovHero",
+      '<div class="pin" style="left:6%; top:60%;"><div class="p-lbl"><span class="dot" style="background:var(--accent);"></span>Solar Panels</div><div class="p-val">' + state.solarKW.toFixed(0) + ' <small>kW</small></div></div>' +
+      '<div class="pin" style="left:36%; top:52%;"><div class="p-lbl"><span class="dot" style="background:#38bdf8;"></span>Inverter</div><div class="p-val">' + state.inverterKW.toFixed(0) + ' <small>kW</small></div></div>' +
+      '<div class="pin" style="left:36%; top:76%;"><div class="p-lbl"><span class="dot" style="background:var(--accent);"></span>Battery Storage</div><div class="p-val">' + state.batterySoC.toFixed(0) + '% <small>&middot; ' + state.batteryKWh.toFixed(0) + ' kWh</small></div></div>' +
+      '<div class="pin" style="left:64%; top:52%;"><div class="p-lbl"><span class="dot" style="background:#f5b83d;"></span>Community Load</div><div class="p-val">' + state.loadKW.toFixed(0) + ' <small>kW</small></div></div>' +
+      '<div class="pin" style="right:3%; top:24%;"><div class="p-lbl"><span class="dot" style="background:var(--text-muted);"></span>Backup Generator</div><div class="p-val">' + state.generatorKW.toFixed(0) + ' <small>kW ' + (state.generatorActive ? "· active" : "· standby") + '</small></div></div>',
+      "Optimal"
+    );
+
+    buildRingGauge(document.getElementById("ovPerfRing"), { value: state.performanceRatio, max: 100, color: "var(--accent)", label: "Perf. ratio" });
+    document.getElementById("ovPerfPR").textContent = state.performanceRatio.toFixed(0) + "%";
+    document.getElementById("ovMYield").textContent = state.specificYield.toFixed(2) + " kWh/kWp";
+    document.getElementById("ovMYieldFill").style.width = Math.min(100, (state.specificYield / 6) * 100) + "%";
+    document.getElementById("ovMEff").textContent = state.systemEfficiency.toFixed(0) + "%";
+    document.getElementById("ovMEffFill").style.width = state.systemEfficiency + "%";
+    document.getElementById("ovMCap").textContent = state.capacityFactor.toFixed(1) + "%";
+    document.getElementById("ovMCapFill").style.width = Math.min(100, state.capacityFactor * 3) + "%";
+
+    document.getElementById("ovGenStatus").textContent = state.generatorActive ? "Active" : "Standby";
+    document.getElementById("ovGenVal").textContent = state.generatorKW.toFixed(0) + " kW";
+
+    var hourLabels = []; for (var h = 0; h < 24; h++) hourLabels.push((h < 10 ? "0" : "") + h + ":00");
+    var solarSeries = hourLabels.map(function(_, h){ return h * 60 <= state.virtualMinutes ? solarCurve(h * 60) : 0; });
+    buildAreaChart(document.getElementById("ovGenChart"), { data: solarSeries, labels: hourLabels, maxY: 260, color: "var(--accent)", unit: " kWh", xEvery: 4, ariaLabel: "Energy generation today" });
+
+    buildDonut(document.getElementById("ovFlowDonut"), {
+      segments: [{ value: state.inverterKW, color: "var(--accent)" }, { value: state.generatorKW, color: "var(--text-muted)" }],
+      centerValue: fmt(state.loadKW), centerLabel: "kW load", centerSize: 16
+    });
+    document.getElementById("ovFlowLegend").innerHTML =
+      '<div class="dl-item"><span class="sw" style="background:var(--accent)"></span><span class="dl-name">Solar</span><span class="dl-val">' + fmt(state.inverterKW) + ' kW</span></div>' +
+      '<div class="dl-item"><span class="sw" style="background:var(--text-muted)"></span><span class="dl-name">Generator</span><span class="dl-val">' + fmt(state.generatorKW) + ' kW</span></div>';
+
+    document.getElementById("ovEqTable").innerHTML = buildEquipmentRows(state);
+    document.getElementById("ovAlertList").innerHTML = state.alerts.slice(0, 3).map(renderAlertRow).join("");
+  }
+
+  function renderEnergyMonitoring(state){
+    document.getElementById("emKpiPower").innerHTML = fmt(state.inverterKW) + "<small>kW</small>";
+    document.getElementById("emKpiToday").innerHTML = fmt(state.todayEnergyKWh) + "<small>kWh</small>";
+    document.getElementById("emSumToday").innerHTML = fmt(state.todayEnergyKWh) + "<small>kWh</small>";
+
+    mountHero("emHero",
+      '<div class="pin" style="left:6%; top:60%;"><div class="p-lbl"><span class="dot" style="background:var(--accent);"></span>Solar Panels</div><div class="p-val">' + state.solarKW.toFixed(0) + ' <small>kW</small></div></div>' +
+      '<div class="pin" style="left:36%; top:52%;"><div class="p-lbl"><span class="dot" style="background:#38bdf8;"></span>Inverter</div><div class="p-val">' + state.inverterKW.toFixed(0) + ' <small>kW</small></div></div>' +
+      '<div class="pin" style="left:36%; top:76%;"><div class="p-lbl"><span class="dot" style="background:var(--accent-2);"></span>Battery</div><div class="p-val">' + state.batterySoC.toFixed(0) + '% <small>SoC</small></div></div>' +
+      '<div class="pin" style="left:64%; top:52%;"><div class="p-lbl"><span class="dot" style="background:#f5b83d;"></span>Community Load</div><div class="p-val">' + state.loadKW.toFixed(0) + ' <small>kW</small></div></div>' +
+      '<div class="pin" style="right:3%; top:24%;"><div class="p-lbl"><span class="dot" style="background:var(--text-muted);"></span>Backup Generator</div><div class="p-val">' + state.generatorKW.toFixed(0) + ' <small>kW</small></div></div>'
+    );
+
+    var battShareKW = Math.max(0, -state.batteryCurrent) * state.batteryVoltage / 1000;
+    buildDonut(document.getElementById("emFlowDonut"), {
+      segments: [
+        { value: state.inverterKW, color: "var(--accent)" },
+        { value: battShareKW, color: "var(--accent-2)" },
+        { value: state.generatorKW, color: "var(--text-muted)" },
+        { value: 0.001, color: "rgba(255,255,255,0.1)" }
+      ],
+      centerValue: fmt(state.loadKW), centerLabel: "kW load", centerSize: 16
+    });
+    document.getElementById("emFlowLegend").innerHTML =
+      '<div class="dl-item"><span class="sw" style="background:var(--accent)"></span><span class="dl-name">Solar</span><span class="dl-val">' + fmt(state.inverterKW) + ' kW</span></div>' +
+      '<div class="dl-item"><span class="sw" style="background:var(--accent-2)"></span><span class="dl-name">Battery</span><span class="dl-val">' + fmt(battShareKW) + ' kW</span></div>' +
+      '<div class="dl-item"><span class="sw" style="background:var(--text-muted)"></span><span class="dl-name">Generator</span><span class="dl-val">' + fmt(state.generatorKW) + ' kW</span></div>' +
+      '<div class="dl-item"><span class="sw" style="background:rgba(255,255,255,0.25)"></span><span class="dl-name">Grid</span><span class="dl-val">0 kW</span></div>';
+
+    var hourLabels = []; for (var h = 0; h < 24; h++) hourLabels.push((h < 10 ? "0" : "") + h + ":00");
+    buildAreaChart(document.getElementById("emGenChart"), { data: hourLabels.map(function(_, h){ return h * 60 <= state.virtualMinutes ? solarCurve(h * 60) : 0; }), labels: hourLabels, maxY: 260, color: "var(--accent)", unit: " kWh", xEvery: 4 });
+    buildAreaChart(document.getElementById("emConChart"), { data: hourLabels.map(function(_, h){ return h * 60 <= state.virtualMinutes ? loadCurve(h * 60) : 0; }), labels: hourLabels, maxY: 260, color: "var(--accent-2)", unit: " kWh", xEvery: 4 });
+
+    buildRingGauge(document.getElementById("emBattRing"), { value: state.batterySoC, max: 100, color: "var(--accent-2)", label: "SoC" });
+    document.getElementById("emBattVoltage").textContent = state.batteryVoltage.toFixed(1) + " V";
+    document.getElementById("emBattCurrent").textContent = state.batteryCurrent.toFixed(1) + " A";
+
+    document.getElementById("emEqTable").innerHTML = buildEquipmentRows(state);
+    document.getElementById("emAlertList").innerHTML = state.alerts.slice(0, 3).map(renderAlertRow).join("");
+  }
+
+  var perfHistory = [], lastPerfSampleHour = -1;
+  function renderPerformance(state){
+    document.getElementById("pmKpiPR").innerHTML = state.performanceRatio.toFixed(0) + "<small>%</small>";
+    document.getElementById("pmKpiYield").innerHTML = state.specificYield.toFixed(2) + "<small>kWh/kWp</small>";
+    document.getElementById("pmKpiEff").innerHTML = state.systemEfficiency.toFixed(0) + "<small>%</small>";
+    document.getElementById("pmKpiCap").innerHTML = state.capacityFactor.toFixed(1) + "<small>%</small>";
+
+    mountHero("pmHero",
+      '<div class="pin" style="left:6%; top:56%;"><div class="p-lbl"><span class="dot" style="background:var(--accent);"></span>Installed Capacity</div><div class="p-val">250 <small>kWp</small></div></div>' +
+      '<div class="pin" style="left:38%; top:56%;"><div class="p-lbl"><span class="dot" style="background:#38bdf8;"></span>Current Load</div><div class="p-val">' + state.loadKW.toFixed(0) + ' <small>kW</small></div></div>',
+      "Optimal"
+    );
+
+    var hourLabels = []; for (var h = 0; h < 24; h++) hourLabels.push((h < 10 ? "0" : "") + h + ":00");
+    var prSeries = hourLabels.map(function(_, h){ return h * 60 <= state.virtualMinutes ? state.performanceRatio : 0; });
+    buildAreaChart(document.getElementById("pmPRChart"), { data: prSeries, labels: hourLabels, maxY: 100, color: "var(--accent)", reference: hourLabels.map(function(){ return 80; }), unit: "%", xEvery: 4 });
+
+    var perfDistSegs = [
+      { label: "Excellent (PR ≥ 90%)", value: 68, color: "var(--good)" },
+      { label: "Good (80–90%)", value: 22, color: "var(--accent-2)" },
+      { label: "Fair (60–80%)", value: 8, color: "var(--warning)" },
+      { label: "Poor (< 60%)", value: 2, color: "var(--critical)" }
+    ];
+    buildDonut(document.getElementById("pmDistDonut"), { segments: perfDistSegs, centerValue: "32,568", centerLabel: "kWh", centerSize: 14 });
+    buildLegend(document.getElementById("pmDistLegend"), perfDistSegs, 100);
+
+    var lossSegs = [
+      { label: "Irradiance", value: 11, color: "var(--series-1)" },
+      { label: "Temperature", value: 20, color: "var(--series-2)" },
+      { label: "Soiling", value: 13, color: "var(--series-3)" },
+      { label: "System losses", value: 25, color: "var(--series-4)" },
+      { label: "Other", value: 31, color: "var(--series-5)" }
+    ];
+    buildDonut(document.getElementById("pmLossDonut"), { segments: lossSegs, centerValue: "18.7", centerLabel: "kWh/kWp", centerSize: 14 });
+    buildLegend(document.getElementById("pmLossLegend"), lossSegs, 100);
+
+    var solarSeries = hourLabels.map(function(_, h){ return h * 60 <= state.virtualMinutes ? solarCurve(h * 60) : 0; });
+    var expectedSeries = hourLabels.map(function(_, h){ return solarCurve(h * 60) * 1.08; });
+    var irradianceSeries = hourLabels.map(function(_, h){ return solarCurve(h * 60) * 0.9; });
+    buildMultiLineChart(document.getElementById("pmEnergyPerfChart"), {
+      series: [{ data: solarSeries, color: "var(--accent)", label: "Actual" }, { data: expectedSeries, color: "var(--warning)", label: "Expected" }, { data: irradianceSeries, color: "var(--accent-2)", label: "Irradiance" }],
+      labels: hourLabels, maxY: 280, unit: " kWh", xEvery: 4
+    });
+
+    var yieldSeries = hourLabels.map(function(_, h){ return h * 60 <= state.virtualMinutes ? solarCurve(h * 60) / CAPACITY_KWP * 6 : 0; });
+    buildAreaChart(document.getElementById("pmYieldChart"), { data: yieldSeries, labels: hourLabels, maxY: 6, color: "var(--accent-2)", unit: " kWh/kWp", xEvery: 4 });
+
+    buildRingGauge(document.getElementById("pmCapGauge"), { value: state.capacityFactor, max: 100, color: "var(--good)", label: "Cap. factor" });
+
+    var currentHour = Math.floor(state.virtualMinutes / 60);
+    if (currentHour !== lastPerfSampleHour){
+      lastPerfSampleHour = currentHour;
+      perfHistory.push({ label: currentHour + "h", pr: state.performanceRatio, yieldPct: Math.min(100, (state.specificYield / 6) * 100) });
+      if (perfHistory.length > 24) perfHistory.shift();
+    }
+    if (perfHistory.length >= 2){
+      buildMultiLineChart(document.getElementById("pmTrendChart"), {
+        series: [{ data: perfHistory.map(function(p){ return p.pr; }), color: "var(--accent)", label: "PR %" }, { data: perfHistory.map(function(p){ return p.yieldPct; }), color: "var(--accent-2)", label: "Yield %" }],
+        labels: perfHistory.map(function(p){ return p.label; }), maxY: 100, unit: "%"
+      });
+    } else {
+      document.getElementById("pmTrendChart").innerHTML = '<p style="color:var(--text-muted); font-size:12px; padding:20px 0;">Collecting samples — one point per simulated hour…</p>';
+    }
+
+    document.getElementById("pmSumEnergy").innerHTML = fmt(state.todayEnergyKWh) + "<small>kWh</small>";
+    document.getElementById("pmSumPR").innerHTML = state.performanceRatio.toFixed(0) + "<small>%</small>";
+    document.getElementById("pmSumYield").innerHTML = state.specificYield.toFixed(2) + "<small>kWh/kWp</small>";
+    document.getElementById("pmSumEff").innerHTML = state.systemEfficiency.toFixed(0) + "<small>%</small>";
+
+    var strings = [
+      ["String 01 · South West", 95], ["String 03 · South East", 94], ["String 02 · Center", 93],
+      ["String 04 · North West", 91], ["String 05 · North East", 90]
+    ];
+    document.getElementById("pmStringList").innerHTML = strings.map(function(z, i){
+      return '<div class="zone"><div class="z-rank">' + (i+1) + '</div><div><div class="z-name">' + z[0] + '</div><div class="z-track"><div class="z-fill" style="width:' + z[1] + '%;"></div></div></div><div class="z-val">' + z[1] + '%</div></div>';
+    }).join("");
+
+    var perfAlerts = [
+      { time: "10:25 AM", level: "good", title: "Performance Ratio Normalized", detail: "All systems back to normal" },
+      { time: "09:15 AM", level: "warning", title: "Slight Soiling Detected", detail: "Cleaning recommended in Zone 2" },
+      { time: "08:30 AM", level: "info", title: "Inverter Efficiency Improved", detail: "Efficiency increased to 96%" }
+    ];
+    document.getElementById("pmAlertList").innerHTML = perfAlerts.map(renderAlertRow).join("");
+  }
+
+  /* ---------- Render dispatch + loop ---------- */
+  var subscribers = { overview: [renderOverview], energy: [renderEnergyMonitoring], performance: [renderPerformance] };
+  function renderActiveView(){
+    var name = activeViewName();
+    (subscribers[name] || []).forEach(function(fn){ fn(state); });
+    document.getElementById("clockTime").textContent = currentClockLabel();
+  }
+
+  var lastTickTime = null, lastRenderTime = 0, RENDER_INTERVAL_MS = 350;
+  function loop(ts){
+    if (lastTickTime === null) lastTickTime = ts;
+    var elapsed = ts - lastTickTime;
+    lastTickTime = ts;
+    tick(elapsed);
+    if (ts - lastRenderTime >= RENDER_INTERVAL_MS){ lastRenderTime = ts; renderActiveView(); }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- Init ---------- */
+  document.getElementById("ovWeatherRow").innerHTML = weatherRowHTML();
+  document.getElementById("emWeatherRow").innerHTML = weatherRowHTML();
+  renderActiveView();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
