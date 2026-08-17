@@ -1,4 +1,5 @@
 import type { EquipmentItem, EquipmentStatus } from '../../types/energy';
+import { StatusPill, type PillTone } from '../common/StatusPill';
 import { PanelCard } from '../layout/PanelCard';
 import styles from './EquipmentStatusTable.module.css';
 
@@ -13,14 +14,12 @@ const STATUS_LABEL: Record<EquipmentStatus, string> = {
   offline: 'Offline',
 };
 
-function StatusPill({ status }: { status: EquipmentStatus }) {
-  return (
-    <span className={`${styles.pill} ${styles[status]}`}>
-      <span className={styles.dot} />
-      {STATUS_LABEL[status]}
-    </span>
-  );
-}
+const STATUS_TONE: Record<EquipmentStatus, PillTone> = {
+  operational: 'good',
+  warning: 'warning',
+  critical: 'critical',
+  offline: 'neutral',
+};
 
 export function EquipmentStatusTable({ equipment }: EquipmentStatusTableProps) {
   return (
@@ -40,7 +39,7 @@ export function EquipmentStatusTable({ equipment }: EquipmentStatusTableProps) {
               <tr key={eq.id}>
                 <td className={styles.name}>{eq.name}</td>
                 <td>
-                  <StatusPill status={eq.status} />
+                  <StatusPill tone={STATUS_TONE[eq.status]} label={STATUS_LABEL[eq.status]} />
                 </td>
                 <td className={styles.num}>{eq.powerLabel}</td>
                 <td>

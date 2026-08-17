@@ -1,0 +1,38 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.good {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.critical {
+  background: var(--critical-soft);
+  color: var(--critical);
+}
+
+.neutral {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
