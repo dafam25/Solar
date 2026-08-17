@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #060b16;
+  --bg-gradient: radial-gradient(120% 140% at 12% -10%, #0b1a30 0%, #060b16 45%, #030609 100%);
+  --panel: #0d1728;
+  --panel-2: #101f34;
+  --panel-hover: #14263d;
+  --border: rgba(148, 180, 214, 0.1);
+  --border-strong: rgba(148, 180, 214, 0.22);
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+
+  /* Text */
+  --text-primary: #eef3f9;
+  --text-secondary: #8ea3bd;
+  --text-muted: #536a86;
+
+  /* Primary accent: blue / cyan (industrial telemetry) */
+  --accent: #38bdf8;
+  --accent-strong: #7ee0ff;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-glow: 0 0 26px rgba(56, 189, 248, 0.22);
+
+  /* Semantic status — kept distinct from the decorative accent */
+  --good: #22c55e;
+  --good-soft: rgba(34, 197, 94, 0.15);
+  --good-glow: 0 0 20px rgba(34, 197, 94, 0.2);
+  --warning: #f5b83d;
+  --warning-soft: rgba(245, 184, 61, 0.15);
+  --critical: #ef4444;
+  --critical-soft: rgba(239, 68, 68, 0.15);
+
+  /* Secondary series colors for multi-line / multi-segment charts */
+  --series-violet: #a78bfa;
+  --series-pink: #f472b6;
+  --series-amber: #fbbf24;
+
+  --grid-line: rgba(148, 180, 214, 0.08);
+
+  --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}

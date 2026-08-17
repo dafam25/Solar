@@ -1,0 +1,31 @@
+.app {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  min-height: 100vh;
+}
+
+.main {
+  padding: 20px 26px 40px;
+  min-width: 0;
+}
+
+.skipLink {
+  position: absolute;
+  left: -999px;
+  top: 0;
+}
+
+.skipLink:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 999;
+  background: var(--panel);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}

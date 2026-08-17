@@ -1,0 +1,148 @@
+import type { ReactElement } from 'react';
+import styles from './Sidebar.module.css';
+
+interface NavItem {
+  label: string;
+  hint: string;
+  icon: ReactElement;
+  active?: boolean;
+  badge?: number;
+}
+
+function LayoutIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <rect x="3" y="3" width="7" height="9" rx="1.5" />
+      <rect x="14" y="3" width="7" height="5" rx="1.5" />
+      <rect x="14" y="12" width="7" height="9" rx="1.5" />
+      <rect x="3" y="16" width="7" height="5" rx="1.5" />
+    </svg>
+  );
+}
+
+function BoltIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4l3 2" />
+    </svg>
+  );
+}
+
+function BellIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6Z" />
+      <path d="M9.5 20a2.5 2.5 0 0 0 5 0" />
+    </svg>
+  );
+}
+
+function ReportIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <path d="M6 2h9l5 5v15H6Z" />
+      <path d="M15 2v5h5M9 13h6M9 17h6" />
+    </svg>
+  );
+}
+
+function GearIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9M4.6 9a1.7 1.7 0 0 0-.3-1.9M12 3v2M12 19v2" />
+    </svg>
+  );
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { label: 'Dashboard', hint: 'Overview', icon: <LayoutIcon />, active: true },
+  { label: 'Energy Monitoring', hint: 'Real-time data', icon: <BoltIcon /> },
+  { label: 'Performance', hint: 'Analytics & reports', icon: <ClockIcon /> },
+];
+
+const MANAGE_ITEMS: NavItem[] = [
+  { label: 'Alerts', hint: 'Active notifications', icon: <BellIcon />, badge: 3 },
+  { label: 'Reports', hint: 'Export data', icon: <ReportIcon /> },
+  { label: 'System Settings', hint: 'Configuration', icon: <GearIcon /> },
+];
+
+function NavRow({ item }: { item: NavItem }) {
+  const className = item.active ? `${styles.navItem} ${styles.active}` : `${styles.navItem} ${styles.disabled}`;
+  return (
+    <div className={className}>
+      <span className={styles.icon}>{item.icon}</span>
+      <span className={styles.label}>
+        {item.label}
+        <small>{item.hint}</small>
+      </span>
+      {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
+    </div>
+  );
+}
+
+export function Sidebar() {
+  return (
+    <aside className={styles.sidebar} aria-label="Primary navigation">
+      <div className={styles.brand}>
+        <svg className={styles.mark} viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="16" r="8" fill="#f5b83d" />
+          <g stroke="#f5b83d" strokeWidth={2} strokeLinecap="round">
+            <path d="M20 2v3M20 27v3M6 16h3M31 16h3M9.5 5.5l2 2M28.5 5.5l-2 2" />
+          </g>
+          <rect x="4" y="26" width="14" height="9" rx="1.5" fill="#38bdf8" />
+          <rect x="20" y="26" width="14" height="9" rx="1.5" fill="#2270b0" />
+        </svg>
+        <div className={styles.wordmark}>
+          SOLARGRID
+          <span>Industrial Monitoring</span>
+        </div>
+      </div>
+
+      <nav className={styles.menu}>
+        <div className={styles.menuLabel}>Monitoring</div>
+        {NAV_ITEMS.map((item) => (
+          <NavRow key={item.label} item={item} />
+        ))}
+        <div className={styles.menuLabel}>Manage</div>
+        {MANAGE_ITEMS.map((item) => (
+          <NavRow key={item.label} item={item} />
+        ))}
+      </nav>
+
+      <div className={styles.card}>
+        <div className={styles.cardEyebrow}>Pilot Project</div>
+        <div className={styles.project}>
+          <div className={styles.projectThumb}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7ee0ff" strokeWidth={2}>
+              <path d="M3 11 12 4l9 7" />
+              <path d="M5 10v10h14V10" />
+            </svg>
+          </div>
+          <div>
+            <div className={styles.projectName}>Maluku Solar Village</div>
+            <div className={styles.projectLoc}>Ambon, Maluku</div>
+          </div>
+        </div>
+      </div>
+
+      <div className={`${styles.card} ${styles.healthCard}`}>
+        <div className={styles.cardEyebrow}>
+          <span className={styles.dot} />
+          System Health
+        </div>
+        <div className={styles.healthValue}>99%</div>
+        <p>All systems running within normal parameters.</p>
+      </div>
+    </aside>
+  );
+}

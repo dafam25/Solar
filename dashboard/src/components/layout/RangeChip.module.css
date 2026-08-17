@@ -1,0 +1,17 @@
+.chip {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.chip svg {
+  width: 10px;
+  height: 10px;
+}
