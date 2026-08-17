@@ -93,3 +93,17 @@
     font-size: 12px;
   }
 }
+
+/*
+ * Below ~480px the pin labels' fixed px width no longer fits inside the
+ * shrinking percentage-based gaps between their anchor points, which
+ * makes neighboring pins overlap (e.g. "Solar Panels" under "Inverter").
+ * The same five values are already shown, uncropped, in the Power Flow
+ * Diagram panel right below/beside this one, so hiding the overlay here
+ * loses no information — the illustration and live status badge stay.
+ */
+@media (max-width: 480px) {
+  .pins {
+    display: none;
+  }
+}

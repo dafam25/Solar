@@ -1,7 +1,14 @@
+import { memo } from 'react';
 import styles from './VillageIllustration.module.css';
 
-/** Static decorative backdrop for the system-overview hero — no props, so it never re-renders once mounted. */
-export function VillageIllustration() {
+/**
+ * Static decorative backdrop for the system-overview hero.
+ * Takes no props and always renders the same markup, so it's wrapped in
+ * memo() to actually skip re-rendering when its parent re-renders every
+ * ~450ms on each simulation tick — memo alone (with no comparator) is
+ * sufficient here since there are no props to compare.
+ */
+function VillageIllustrationComponent() {
   return (
     <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the solar-powered coastal microgrid site">
       <defs>
@@ -122,3 +129,5 @@ export function VillageIllustration() {
     </svg>
   );
 }
+
+export const VillageIllustration = memo(VillageIllustrationComponent);
