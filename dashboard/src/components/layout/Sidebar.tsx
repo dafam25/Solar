@@ -123,8 +123,8 @@ export function Sidebar() {
           <rect x="20" y="26" width="14" height="9" rx="1.5" fill="#2270b0" />
         </svg>
         <div className={styles.wordmark}>
-          SOLARGRID
-          <span>Industrial Monitoring</span>
+          Solar Energy
+          <span>Pilot Project</span>
         </div>
       </div>
 
