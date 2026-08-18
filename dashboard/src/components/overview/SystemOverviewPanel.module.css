@@ -19,7 +19,7 @@
   position: absolute;
   right: 14px;
   top: 14px;
-  background: rgba(6, 15, 29, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(6px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -28,6 +28,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.25);
 }
 
 .badgeDot {
@@ -45,11 +47,13 @@
 
 .pin {
   position: absolute;
-  background: rgba(6, 15, 29, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(6px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 8px 11px;
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.25);
 }
 
 .pinLabel {
